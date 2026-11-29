@@ -45,12 +45,6 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 
-#: The benchmark forecasts 2024-01-01 .. 2024-04-01 (data/README.md,
-#: utils/protocol.py).  The release's experiment window (08-04 .. 17-06) is
-#: deliberately not read: nothing in the benchmark uses it, and mixing a
-#: different period into a covariate makes the column impossible to defend.
-
-# The two windows the release ships, keyed by the token in the folder name.
 PERIODS = {
     "1-1_1-4": ("2024-01-01 00:00:00", "2024-04-01 00:00:00"),  # training window
     "8-4_17-6": ("2024-04-08 15:00:00", "2024-06-17 15:00:00"),  # experiment window
@@ -58,12 +52,7 @@ PERIODS = {
 
 
 def _duplicate_skips(duplicates):
-    """Folders to ignore: every member of a duplicate group except the first.
-
-    A byte-identical copy of another folder adds no data and, for a per-window
-    output, would silently replace the real window with the wrong one.  The first
-    folder of a group is the one whose name matched the expected window first.
-    """
+    """Folders to ignore: every member of a duplicate group except the first."""
     skip = set()
     for group in duplicates:
         for _, _, path in group[1:]:
@@ -102,9 +91,7 @@ def scan_release(base=None):
     if not found:
         raise SystemExit(f"no house folder matched {folder_re.pattern} under {base}")
 
-    # A folder that is a byte-identical copy of another one is a download
-    # mistake, not a second period: it silently gives a house two copies of the
-    # same window and no data for the other one.
+    # A byte-identical copy is a download mistake: same window twice, other window absent.
     by_fingerprint = {}
     for house, periods in found.items():
         for period, path in periods.items():
@@ -146,9 +133,7 @@ def build_price_table(found, out_path=None):
         {"time": _naive(frame["datetime"]), "price_eur_mwh": frame[price_column].astype(float) * 1000.0}
     ).sort_values("time")
 
-    # The source repeats each hourly auction result on its four 15-min slots.
-    # Keeping one row per hour is what every other price file here stores, and
-    # the check below refuses to average a quarter that disagrees with its hour.
+    # Source repeats each hourly auction quote on four 15-min slots; refuse to average a disagreeing hour.
     hourly = frame.groupby(frame["time"].dt.floor("h")).agg(
         quote=("price_eur_mwh", "mean"),
         distinct=("price_eur_mwh", "nunique"),
@@ -187,22 +172,14 @@ def build_price_table(found, out_path=None):
 
 
 def build_state_table(found, out_path=None, duplicates=()):
-    """BESS state of charge per house and step, in [0, 1], long format.
+    """BESS state of charge per entity and step, in [0, 1], long format.
 
-    SOC is the one release column that is both a controller output and a
-    legitimate covariate: it is the state the EMS starts from, so at a forecast
-    origin it is measured, not predicted.  It is therefore kept as *past-only*
-    (lagged by one horizon like weather), never as a known-future input, and it
-    only describes the BESS task.
-
-    Values outside [0, 1] are instrument faults, not states: house 1 records
-    6.55 in the training window (a scale/serialisation slip).  They are dropped
-    and counted rather than clipped, because clipping would invent a state.
+    Kept past-only: at a forecast origin SOC is measured, not predicted. Values
+    outside [0, 1] are instrument faults (house 1 records 6.55) and are dropped, not clipped.
     """
     skip = _duplicate_skips(duplicates)
     out_path = Path(out_path or PROJECT_ROOT / "data" / "exogenous" / "metadata" / "belgium_state.csv")
-    # Only the 1-1_1-4 folders are read: the benchmark forecasts 2024-01-01 ..
-    # 2024-04-01, so the experiment window (08-04 .. 17-06) is out of scope.
+    # Only the training window is read; the experiment window is out of scope.
     used_period = "1-1_1-4"
 
     rows, faults = [], []

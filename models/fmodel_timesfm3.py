@@ -19,7 +19,7 @@ import gc
 import torch
 from timesfm3 import ModelConfig, TimesFM3Evaluator
 
-#: Context the PyTorch checkpoint reads at most (``TimesFM3Forecaster.global_context``).
+# Checkpoint's max context (TimesFM3Forecaster.global_context).
 MAX_CONTEXT_POINTS = 15360
 
 def setup_model_logger(save_dir):
@@ -36,7 +36,6 @@ def setup_model_logger(save_dir):
     logging.info(f"Logger initialized at {log_file}")
 
 
-# Core function for TimesFM 3
 def timesfm3_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, sampling_rate,
                             forecaster, level="L0", symmetric_averaging=True, covariates=None):
     y_df = y_df.iloc[::int(100 / sampling_rate)].reset_index(drop=True)
@@ -77,9 +76,8 @@ def timesfm3_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, 
         make_positive=True,
         **arguments,
     )
-    # ``forecast`` is the median quantile, which is the point forecast of the
-    # model card; ``quantiles`` stays unused here but the call above asks for it
-    # so the evaluator does not fall back to a mean of the quantiles.
+    # ``forecast`` is the median quantile (the model-card point forecast); quantiles are
+    # requested so the evaluator does not fall back to a mean.
     y_pred = to_numpy(output.forecast).reshape(-1)[:forecast_horizon]
     y_true = test_df["y"].to_numpy(dtype=float)
     mae, rmse = calculate_metrics(y_pred, y_true)
@@ -92,7 +90,6 @@ def timesfm3_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, 
     return mae, rmse
 
 
-# Full pipeline for TimesFM 3
 def train_all_models(dataset_name, dataset, save_dir, freq, forecast_horizon, sampling_rate,
                      forecaster, device, level="L0", symmetric_averaging=True, covariates=None):
     setup_model_logger(save_dir)

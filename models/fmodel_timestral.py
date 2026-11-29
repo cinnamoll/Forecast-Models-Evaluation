@@ -20,7 +20,6 @@ import gc
 import torch
 from timestral import TimestralForecaster
 
-DEFAULT_CHECKPOINT = "mistralai/Timestral-123M"
 PAPER_WINDOW = (pd.Timestamp("2024-01-01 00:00:00", tz="UTC"),
                 pd.Timestamp("2024-04-01 00:00:00", tz="UTC"))
 
@@ -39,16 +38,14 @@ def setup_model_logger(save_dir):
     logging.info(f"Logger initialized at {log_file}")
 
 
-# Core function for Timestral forecasting
 def timestral_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, sampling_rate,
                              forecaster, device, level="L0", covariates=None, cyclic=False):
     y_df = y_df.iloc[::int(100 / sampling_rate)].reset_index(drop=True)
     test_df = y_df.iloc[-forecast_horizon:]
     cycles = {}
     if cyclic:
-        # Same mapping as scripts/xai_timeshap.py --cyclic: the clock reaches the
-        # checkpoint as a numeric (sin, cos) channel instead of an integer code that
-        # it would target-encode into an hour-of-day climatology.
+        # Must match scripts/xai_timeshap.py --cyclic: numeric (sin, cos) clock instead
+        # of an integer code the checkpoint target-encodes into an hour-of-day climatology.
         y_df, cycles = cyclic_calendar(y_df, steps_per_day=rows_per_day(y_df))
         logging.info("%s: cyclic calendar for %s", model_name, ", ".join(sorted(cycles)))
     feature_columns = [c for c in y_df.columns if c not in ("unique_id", "ds", "y")]
@@ -92,7 +89,6 @@ def timestral_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon,
     return mae, rmse
 
 
-# Full pipeline for Timestral
 def train_all_models(dataset_name, dataset, save_dir, freq, forecast_horizon, sampling_rate,
                      forecaster, device, level="L0", covariates=None, cyclic=False):
     setup_model_logger(save_dir)
@@ -168,7 +164,7 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", choices=["belgium", "germany", "london", "zonnedael"], default="belgium", help="Dataset to forecast.")
     parser.add_argument("--sampling_rates", "--sampling_rate", nargs="+", type=float, default=[25, 100/3, 50, 100], help="Sampling percentages to evaluate.")
     parser.add_argument("--runs", type=int, default=1, help="Number of runs (the model is deterministic).")
-    parser.add_argument("--model_id", default=DEFAULT_CHECKPOINT, help="Timestral checkpoint ID.")
+    parser.add_argument("--model_id", default="mistralai/Timestral-123M", help="Timestral checkpoint ID.")
     parser.add_argument("--exog_level", "--exog-level", choices=list(("L0", "COV")), default="COV",
                         help="Covariate block: COV (day/hour + weather + price) or L0 (paper baseline).")
     parser.add_argument("--covariates", nargs="+", default=None,

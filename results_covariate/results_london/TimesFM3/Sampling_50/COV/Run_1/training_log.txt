@@ -1,9 +1,8 @@
-2026-11-22 00:32:45,369 - INFO - Logger initialized at results_covariate/results_london/TimesFM3/Sampling_50/COV/Run_1/training_log.txt
-2026-11-22 00:32:45,369 - INFO - ...Start TimesFM 3 forecasting...
-2026-11-22 00:32:45,369 - INFO - Forecasting London load
-2026-11-22 00:32:45,402 - INFO - london_load: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:32:45,406 - INFO - london_load: context=8658 steps (model reads 8658), horizon=96, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:32:47,020 - INFO - london_load - MAE: 0.0245, RMSE: 0.0347
-2026-11-22 00:32:47,322 - INFO - Saved model metrics to results_covariate/results_london/TimesFM3/Sampling_50/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:32:47,437 - INFO - ...End TimesFM 3 forecasting...
-2026-11-22 00:32:47,437 - INFO - Forecasting completed in 2.07 seconds.
+2026-11-28 17:16:22,990 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_london/TimesFM3/Sampling_50/COV/Run_1/training_log.txt
+2026-11-28 17:16:22,990 - INFO - ...Start TimesFM 3 forecasting...
+2026-11-28 17:16:22,990 - INFO - Forecasting London load
+2026-11-28 17:16:23,046 - INFO - london_load: context=8658 steps (model reads 8658), horizon=96, covariates: 2 known-future, 5 past-only
+2026-11-28 17:16:24,894 - INFO - london_load - MAE: 0.0245, RMSE: 0.0348
+2026-11-28 17:16:25,198 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_london/TimesFM3/Sampling_50/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:16:25,388 - INFO - ...End TimesFM 3 forecasting...
+2026-11-28 17:16:25,388 - INFO - Forecasting completed in 2.40 seconds.

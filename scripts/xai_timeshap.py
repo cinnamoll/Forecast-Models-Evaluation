@@ -1,34 +1,9 @@
 #!/usr/bin/env python
-"""TimeSHAP explanation of one forecast, one model, one series.
+"""TimeSHAP explanation of one forecast, one series.
 
-Players: four one-day players of the target history plus one player per covariate
-block (``utils/covariates.group_columns``), which keeps ``2^N <= 4096`` for every
-dataset here — so the game is enumerated exactly and the numbers carry no sampling
-error (``plan/timeshap_xai_de_xuat.md`` sections 3.1-3.3).
-
-Payoff: the whole horizon vector.  One coalition therefore explains all 192 (or
-96 / 64 / 48) steps, and the explanation can say *when* a block matters.
-
-Perturbation: ``h_X(z) = X ⊙ D_z + B ⊙ (1 - D_z)`` with ``B`` the hour-of-day mean
-of the training rows.  ``--mode mean`` replaces it with one constant per column
-and is the robustness check the proposal asks for.
-
-Which models can be explained, and how:
-
-* ``LightGBM`` — one fitted booster over the row's own design matrix (covariates
-  shifted back one horizon, plus the target's own lags and rolling statistics), so
-  a coalition is a new matrix.  Its history channel is real now, which is why the
-  temporal players are no longer structurally zero.
-* ``Chronos2`` / ``Timestral`` / ``TimesFM3`` — zero-shot checkpoints: a coalition
-  is another covariate array, so nothing is fitted per coalition.
-
-Usage
------
-    conda run -n statsml python scripts/xai_timeshap.py \
-        --dataset london --series london_load --model LightGBM
-
-    conda run -n chronos python scripts/xai_timeshap.py \
-        --dataset germany --series germany_load --model Chronos2 Timestral TimesFM3
+Exact Shapley (``2^N <= 4096``) over four history days plus covariate blocks,
+perturbing to the hour-of-day training mean and paying off the whole horizon
+vector.  ``--mode mean`` is the coarser robustness check.
 """
 
 from __future__ import annotations
@@ -56,20 +31,8 @@ from utils.timeshap import (apply_coalition, additivity_residual, covariate_play
                             shares_by_player, signed_by_player, temporal_players,
                             temporal_pruning_report)
 
-#: Models whose explanation needs no refit: a new input mapping for the zero-shot
-#: checkpoints, exact TreeSHAP for LightGBM.
+#: Models whose explanation needs no refit: zero-shot checkpoints, exact TreeSHAP for LightGBM.
 CLEAN_GAME_MODELS = ("LightGBM", "Chronos2", "Timestral", "TimesFM3")
-
-#: Models whose input mapping has no target-history channel (a direct regressor reads the
-#: row's covariates only).  Perturbing a day of the target history cannot change their
-#: forecast, so that player's phi is 0 by construction; a game that has to be comparable
-#: with the checkpoints therefore runs with covariate players only for *every* model in
-#: the run instead of handing LightGBM free zeros.
-NO_HISTORY_CHANNEL = ("LightGBM",)
-
-#: Default model set: the covariate flow of ``plan/scripts.md`` covers these three
-#: zero-shot checkpoints only.  Nothing is trained, so there is nothing to tune.
-DEFAULT_MODELS = ("Chronos2", "Timestral", "TimesFM3")
 
 
 def series_prefix(series: str) -> str:
@@ -96,7 +59,6 @@ def load_long_frame(dataset: str, series: str, level: str, sampling: float) -> p
     start = pd.Timestamp("2024-01-01 00:00:00", tz="UTC")
     end = pd.Timestamp("2024-04-01 00:00:00", tz="UTC")
     if prefix in ("pv_house", "bess_house"):
-        # pv -> get_inputs_for_pv, bess -> get_inputs_for_battery.
         frame = getattr(loader, {"pv_house": "get_inputs_for_pv",
                                  "bess_house": "get_inputs_for_battery"}[prefix])(
             entity, start, end, level=level)
@@ -124,12 +86,9 @@ def scaled_frame(frame: pd.DataFrame, level: str, horizon: int):
 def build_players(frame: pd.DataFrame, roles: dict, horizon: int, per_day: int,
                   include_temporal: bool = True, per_variable: bool = False,
                   cycles: dict | None = None):
-    """Temporal players + one player per covariate block (or per variable).
+    """Temporal players + one player per covariate block (or per variable), minus the no-ops.
 
-    Returns ``(players, dropped)``.  Players whose perturbation would reproduce
-    the frame exactly (a column equal to its own phase profile, i.e. a no-op
-    under ``mode="background"``) are dropped: their ``phi`` is identically zero,
-    so they only double the game.
+    Returns ``(players, dropped)``; a dropped player has ``phi`` identically zero.
     """
     n_context = len(frame) - horizon
     players = temporal_players(n_context, per_day) if include_temporal else []
@@ -142,7 +101,6 @@ def build_players(frame: pd.DataFrame, roles: dict, horizon: int, per_day: int,
     return drop_noop_players(frame, players, background)
 
 
-# ------------------------------------------------------------------ predictors
 def chronos2_predictor(frame: pd.DataFrame, roles: dict, horizon: int, gpu: int, level: str):
     import torch
     from chronos import Chronos2Pipeline
@@ -185,10 +143,7 @@ def timesfm3_predictor(frame: pd.DataFrame, roles: dict, horizon: int, gpu: int,
                        model_id: str = "google/timesfm-3.0-pytorch", batch_size: int = 4):
     """TimesFM 3: covariates are extra variates, so a coalition is a new stack.
 
-    ``scale_categorical`` is on because this checkpoint has no integer embedding
-    channel: the calendar codes are min-max scaled like any other covariate
-    (``utils/tsfm.timesfm3_covariates``).  Static metadata has no channel and is
-    dropped by ``prepare_inputs`` before it ever reaches the game.
+    ``scale_categorical`` is on because this checkpoint has no integer embedding channel.
     """
     from timesfm3 import ModelConfig, TimesFM3Evaluator
 
@@ -218,8 +173,7 @@ def make_predictor(model: str, frame: pd.DataFrame, roles: dict, horizon: int, f
     if model == "TimesFM3":
         return timesfm3_predictor(frame, roles, horizon, gpu, level), True
 
-    # Trainable baseline: fitted once, scored per coalition without refit
-    # (utils/xai_predictors.py).
+    # Trainable baseline: fitted once, then scored per coalition without refit.
     from utils.xai_predictors import lightgbm_predictor
 
     log = logging.getLogger("timeshap")
@@ -302,7 +256,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="TimeSHAP explanation of the covariate models.")
     parser.add_argument("--dataset", required=True, choices=["belgium", "germany", "london", "zonnedael"])
     parser.add_argument("--series", required=True)
-    parser.add_argument("--models", nargs="+", choices=list(CLEAN_GAME_MODELS), default=list(DEFAULT_MODELS))
+    parser.add_argument("--models", nargs="+", choices=list(CLEAN_GAME_MODELS), default=["Chronos2", "Timestral", "TimesFM3"])
     parser.add_argument("--level", default="COV", choices=list(("L0", "COV")))
     parser.add_argument("--sampling", type=float, default=100.0)
     parser.add_argument("--mode", choices=["background", "mean", "zero"], default="background",
@@ -356,11 +310,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
-    # One player set for the whole run.  'temporal' is allowed even for a model without a
-    # history channel: its four hist_d players then score exactly 0, which is reported
-    # rather than hidden, so the player list stays comparable across models.
+    # One player set for the whole run; a model without a history channel reports its zeros.
     covariate_only = args.players == "covariates"
-    no_history = [model for model in args.models if model in NO_HISTORY_CHANNEL]
+    no_history = [model for model in args.models if model in ("LightGBM",)]
     if args.players == "auto":
         covariate_only = bool(no_history)
         if no_history:
@@ -429,10 +381,8 @@ def main(argv=None) -> int:
                            f"{args.series}_{args.level}_{tag}")
     shares_rows, notes = {}, {}
     for model in args.models:
-        # The tuned file is named after the *tuning* series, not the reported dataset
-        # (london borrows zonnedael9, belgium borrows belgium_pv1), so ask
-        # utils.tuning for the resolution the benchmark cells used; the old
-        # {model}_{dataset}_... name stays as a fallback for hand-written files.
+        # Tuned files are named after the tuning series, not this dataset, so let
+        # utils.tuning resolve it; the dataset-named file is the fallback.
         params_path = args.params_dir / f"{model}_{args.dataset}_{args.level}_{sampling_tag(args.sampling)}.json"
         try:
             from utils.tuning import tuned_resolution
@@ -447,7 +397,7 @@ def main(argv=None) -> int:
             payload = json.loads(params_path.read_text(encoding="utf-8"))
             params = dict(payload.get("best_params", payload))
             logging.getLogger("timeshap").info("%s: tuned parameters from %s", model, params_path.name)
-        include_temporal = not covariate_only   # one player set for every model in the run
+        include_temporal = not covariate_only
         if model not in CLEAN_GAME_MODELS and not args.allow_refit:
             notes[model] = ("skipped: NeuralForecast freezes the context and hist_exog into the "
                             "fitted dataset, so a clean coalition game needs --allow-refit")

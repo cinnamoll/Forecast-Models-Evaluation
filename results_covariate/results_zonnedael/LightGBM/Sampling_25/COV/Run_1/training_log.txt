@@ -1,0 +1,29 @@
+2026-11-29 10:19:48,518 - INFO - Logger initialized at /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_zonnedael/LightGBM/Sampling_25/COV/Run_1/training_log.txt
+2026-11-29 10:19:48,518 - INFO - Run 1: Start training LightGBM models (covariate level COV)...
+2026-11-29 10:19:48,650 - INFO - Run 1 - zonnedael_customer_8 - LightGBM
+2026-11-29 10:19:48,650 - INFO - Using random seed: 626059340
+2026-11-29 10:19:48,652 - INFO - lagged 5 past-only covariate(s) by 48 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:19:48,654 - INFO - target-history features: 15 column(s) (lags >= 48 steps): y_lag_48, y_lag_96, y_lag_168, y_mean_24, y_std_24, y_mean_168, y_std_168, y_delta_168
+2026-11-29 10:19:48,654 - INFO - Training LightGBM model for zonnedael_customer_8 on 4296 samples (25.0% of original data)...
+2026-11-29 10:19:48,654 - INFO - LightGBM tuned parameters: {'objective': 'regression_l1', 'num_leaves': 71, 'learning_rate': 0.02128010325222885, 'n_estimators': 800, 'min_data_in_leaf': 18, 'feature_fraction': 0.6587534739911152, 'bagging_fraction': 0.8025782103089828, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:19:48,654 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=800, learning_rate=0.02128010325222885)
+2026-11-29 10:19:50,250 - INFO - zonnedael_customer_8 (LightGBM) - MAE: 0.0439, RMSE: 0.0955
+2026-11-29 10:19:50,577 - INFO - Run 1 - zonnedael_customer_9 - LightGBM
+2026-11-29 10:19:50,577 - INFO - Using random seed: 626061266
+2026-11-29 10:19:50,578 - INFO - lagged 5 past-only covariate(s) by 48 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:19:50,580 - INFO - target-history features: 15 column(s) (lags >= 48 steps): y_lag_48, y_lag_96, y_lag_168, y_mean_24, y_std_24, y_mean_168, y_std_168, y_delta_168
+2026-11-29 10:19:50,580 - INFO - Training LightGBM model for zonnedael_customer_9 on 4296 samples (25.0% of original data)...
+2026-11-29 10:19:50,580 - INFO - LightGBM tuned parameters: {'objective': 'regression_l1', 'num_leaves': 71, 'learning_rate': 0.02128010325222885, 'n_estimators': 800, 'min_data_in_leaf': 18, 'feature_fraction': 0.6587534739911152, 'bagging_fraction': 0.8025782103089828, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:19:50,580 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=800, learning_rate=0.02128010325222885)
+2026-11-29 10:19:52,192 - INFO - zonnedael_customer_9 (LightGBM) - MAE: 0.0439, RMSE: 0.0891
+2026-11-29 10:19:52,404 - INFO - Run 1 - zonnedael_customer_43 - LightGBM
+2026-11-29 10:19:52,404 - INFO - Using random seed: 626063094
+2026-11-29 10:19:52,405 - INFO - lagged 5 past-only covariate(s) by 48 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:19:52,408 - INFO - target-history features: 15 column(s) (lags >= 48 steps): y_lag_48, y_lag_96, y_lag_168, y_mean_24, y_std_24, y_mean_168, y_std_168, y_delta_168
+2026-11-29 10:19:52,408 - INFO - Training LightGBM model for zonnedael_customer_43 on 4296 samples (25.0% of original data)...
+2026-11-29 10:19:52,408 - INFO - LightGBM tuned parameters: {'objective': 'regression_l1', 'num_leaves': 71, 'learning_rate': 0.02128010325222885, 'n_estimators': 800, 'min_data_in_leaf': 18, 'feature_fraction': 0.6587534739911152, 'bagging_fraction': 0.8025782103089828, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:19:52,408 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=800, learning_rate=0.02128010325222885)
+2026-11-29 10:19:54,612 - INFO - zonnedael_customer_43 (LightGBM) - MAE: 0.0500, RMSE: 0.0741
+2026-11-29 10:19:54,706 - INFO - Saved model metrics to /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_zonnedael/LightGBM/Sampling_25/COV/Run_1/model_metrics_summary.csv
+2026-11-29 10:19:54,838 - INFO - Run 1: End training LightGBM models.
+2026-11-29 10:19:54,838 - INFO - Training completed in 6.32 seconds.

@@ -1,15 +1,12 @@
-2026-11-22 00:36:19,328 - INFO - Logger initialized at results_covariate/results_zonnedael/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
-2026-11-22 00:36:19,328 - INFO - ...Start TimesFM 3 forecasting...
-2026-11-22 00:36:19,328 - INFO - Forecasting Zonnedael customers
-2026-11-22 00:36:19,403 - INFO - zonnedael_customer_8: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:36:19,407 - INFO - zonnedael_customer_8: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:36:20,517 - INFO - zonnedael_customer_8 - MAE: 0.0596, RMSE: 0.1165
-2026-11-22 00:36:20,876 - INFO - zonnedael_customer_9: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:36:20,880 - INFO - zonnedael_customer_9: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:36:21,842 - INFO - zonnedael_customer_9 - MAE: 0.0385, RMSE: 0.0813
-2026-11-22 00:36:22,013 - INFO - zonnedael_customer_43: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:36:22,017 - INFO - zonnedael_customer_43: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:36:22,986 - INFO - zonnedael_customer_43 - MAE: 0.0364, RMSE: 0.0630
-2026-11-22 00:36:23,081 - INFO - Saved model metrics to results_covariate/results_zonnedael/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:36:23,219 - INFO - ...End TimesFM 3 forecasting...
-2026-11-22 00:36:23,219 - INFO - Forecasting completed in 3.89 seconds.
+2026-11-28 17:18:53,632 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_zonnedael/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
+2026-11-28 17:18:53,632 - INFO - ...Start TimesFM 3 forecasting...
+2026-11-28 17:18:53,632 - INFO - Forecasting Zonnedael customers
+2026-11-28 17:18:53,737 - INFO - zonnedael_customer_8: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 5 past-only
+2026-11-28 17:18:55,040 - INFO - zonnedael_customer_8 - MAE: 0.0597, RMSE: 0.1165
+2026-11-28 17:18:55,422 - INFO - zonnedael_customer_9: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 5 past-only
+2026-11-28 17:18:56,553 - INFO - zonnedael_customer_9 - MAE: 0.0381, RMSE: 0.0810
+2026-11-28 17:18:56,841 - INFO - zonnedael_customer_43: context=5728 steps (model reads 5728), horizon=64, covariates: 2 known-future, 5 past-only
+2026-11-28 17:18:57,968 - INFO - zonnedael_customer_43 - MAE: 0.0356, RMSE: 0.0623
+2026-11-28 17:18:58,177 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_zonnedael/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:18:58,439 - INFO - ...End TimesFM 3 forecasting...
+2026-11-28 17:18:58,439 - INFO - Forecasting completed in 4.81 seconds.

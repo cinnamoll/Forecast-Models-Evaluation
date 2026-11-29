@@ -1,0 +1,221 @@
+{
+  "model": "LightGBM",
+  "space_version": 2,
+  "tune_on": "zonnedael9",
+  "transfer_to": [
+    "london",
+    "zonnedael43",
+    "zonnedael8",
+    "zonnedael9"
+  ],
+  "level": "COV",
+  "sampling": 100.0,
+  "frequency": "15min",
+  "horizon": 192,
+  "validation_windows": [
+    [
+      15840,
+      16032
+    ],
+    [
+      16032,
+      16224
+    ],
+    [
+      16224,
+      16416
+    ],
+    [
+      16416,
+      16608
+    ],
+    [
+      16608,
+      16800
+    ],
+    [
+      16800,
+      16992
+    ],
+    [
+      16992,
+      17184
+    ]
+  ],
+  "windows_used": 7,
+  "budget": {
+    "max_trials": 30,
+    "max_hours_per_session": 1.5,
+    "max_steps": 100
+  },
+  "used": {
+    "trials": 30,
+    "hours": 0.1088,
+    "session_hours": 0.1095
+  },
+  "best_value_mae": 0.040423578446706646,
+  "best_params": {
+    "objective": "regression_l1",
+    "num_leaves": 71,
+    "learning_rate": 0.02128010325222885,
+    "n_estimators": 800,
+    "min_data_in_leaf": 18,
+    "feature_fraction": 0.6587534739911152,
+    "bagging_fraction": 0.8025782103089828,
+    "metric": "mae",
+    "bagging_freq": 1
+  },
+  "search_params": {
+    "objective": "regression_l1",
+    "num_leaves": 71,
+    "learning_rate": 0.02128010325222885,
+    "n_estimators": 800,
+    "min_data_in_leaf": 18,
+    "feature_fraction": 0.6587534739911152,
+    "bagging_fraction": 0.8025782103089828
+  },
+  "fixed_params": {
+    "metric": "mae",
+    "bagging_freq": 1
+  },
+  "best_trial": {
+    "number": 29,
+    "window_mae": [
+      0.06262484706812675,
+      0.031323274344181244,
+      0.03635078779757028,
+      0.04597210601239057,
+      0.03342580844246539,
+      0.02796356106807199,
+      0.045304664394140326
+    ],
+    "n_train": 16992
+  },
+  "boundary_hits": [],
+  "best_value_curve": [
+    [
+      0,
+      0.04789343090483601
+    ],
+    [
+      1,
+      0.04215965471362867
+    ],
+    [
+      2,
+      0.04215965471362867
+    ],
+    [
+      3,
+      0.04215965471362867
+    ],
+    [
+      4,
+      0.04215965471362867
+    ],
+    [
+      5,
+      0.04215965471362867
+    ],
+    [
+      6,
+      0.04215965471362867
+    ],
+    [
+      7,
+      0.04195204651748828
+    ],
+    [
+      8,
+      0.04195204651748828
+    ],
+    [
+      9,
+      0.04176031425236127
+    ],
+    [
+      10,
+      0.04176031425236127
+    ],
+    [
+      11,
+      0.041248211454082515
+    ],
+    [
+      12,
+      0.041248211454082515
+    ],
+    [
+      13,
+      0.041248211454082515
+    ],
+    [
+      14,
+      0.041248211454082515
+    ],
+    [
+      15,
+      0.041248211454082515
+    ],
+    [
+      16,
+      0.041248211454082515
+    ],
+    [
+      17,
+      0.04100286853015833
+    ],
+    [
+      18,
+      0.04100286853015833
+    ],
+    [
+      19,
+      0.04100286853015833
+    ],
+    [
+      20,
+      0.04100286853015833
+    ],
+    [
+      21,
+      0.04100286853015833
+    ],
+    [
+      22,
+      0.04100286853015833
+    ],
+    [
+      23,
+      0.03184501191828119
+    ],
+    [
+      24,
+      0.03184501191828119
+    ],
+    [
+      25,
+      0.030050645532988862
+    ],
+    [
+      26,
+      0.030050645532988862
+    ],
+    [
+      27,
+      0.030050645532988862
+    ],
+    [
+      28,
+      0.030050645532988862
+    ],
+    [
+      29,
+      0.030050645532988862
+    ]
+  ],
+  "saturated": false,
+  "error": null,
+  "selection_metric": "MAE on the 14-day validation block that ends at the test window; windows are anchored backwards so the last one touches test_start",
+  "strategy": "B: the four trainable models are tuned on three series and their parameters are transferred to the ten remaining cells mapped in utils/tuning.py; Chronos2, TimesFM3 and Timestral stay zero-shot"
+}

@@ -1,10 +1,8 @@
-2026-11-22 00:23:06,419 - INFO - Logger initialized at results_covariate/results_germany/Chronos2/Sampling_25/COV/Run_1/training_log.txt
-2026-11-22 00:23:06,420 - INFO - ...Start Chronos-2 forecasting...
-2026-11-22 00:23:06,420 - INFO - Forecasting Germany load
-2026-11-22 00:23:06,456 - INFO - germany_load: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:23:06,457 - INFO - germany_load: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:23:06,462 - INFO - germany_load: context=2136 steps, horizon=48, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:23:07,290 - INFO - germany_load - MAE: 0.0726, RMSE: 0.1845
-2026-11-22 00:23:07,581 - INFO - Saved model metrics to results_covariate/results_germany/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:23:07,699 - INFO - ...End Chronos-2 forecasting...
-2026-11-22 00:23:07,699 - INFO - Forecasting completed in 1.28 seconds.
+2026-11-28 17:12:05,086 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_germany/Chronos2/Sampling_25/COV/Run_1/training_log.txt
+2026-11-28 17:12:05,086 - INFO - ...Start Chronos-2 forecasting...
+2026-11-28 17:12:05,086 - INFO - Forecasting Germany load
+2026-11-28 17:12:05,134 - INFO - germany_load: context=2136 steps, horizon=48, covariates: 2 known-future, 5 past-only
+2026-11-28 17:12:07,121 - INFO - germany_load - MAE: 0.0726, RMSE: 0.1841
+2026-11-28 17:12:07,407 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_germany/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:12:07,639 - INFO - ...End Chronos-2 forecasting...
+2026-11-28 17:12:07,639 - INFO - Forecasting completed in 2.55 seconds.

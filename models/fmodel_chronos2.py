@@ -20,7 +20,6 @@ import gc
 import torch
 from chronos import Chronos2Pipeline
 
-DEFAULT_CHECKPOINT = "amazon/chronos-2"
 PAPER_WINDOW = (pd.Timestamp("2024-01-01 00:00:00", tz="UTC"),
                 pd.Timestamp("2024-04-01 00:00:00", tz="UTC"))
 
@@ -39,15 +38,13 @@ def setup_model_logger(save_dir):
     logging.info(f"Logger initialized at {log_file}")
 
 
-# Core function for Chronos-2 forecasting
 def chronos2_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, sampling_rate,
                             pipeline, device, level="L0", covariates=None, cyclic=False):
     y_df = y_df.iloc[::int(100 / sampling_rate)].reset_index(drop=True)
     test_df = y_df.iloc[-forecast_horizon:]
     cycles = {}
     if cyclic:
-        # Same mapping as scripts/xai_timeshap.py --cyclic, so the MAE table and the
-        # TimeSHAP table describe one input mapping.
+        # Must match scripts/xai_timeshap.py --cyclic: one input mapping for both tables.
         y_df, cycles = cyclic_calendar(y_df, steps_per_day=rows_per_day(y_df))
         logging.info("%s: cyclic calendar for %s", model_name, ", ".join(sorted(cycles)))
     feature_columns = [c for c in y_df.columns if c not in ("unique_id", "ds", "y")]
@@ -84,8 +81,7 @@ def chronos2_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, 
         prediction_length=forecast_horizon,
         quantile_levels=quantile_levels,
     )
-    # The median is used as the point forecast, as in the published Chronos
-    # numbers; ``forecast.mean`` would be the mean of the quantiles.
+    # Median is the reported point forecast (as in Chronos numbers); mean would differ.
     y_pred = point_from_quantiles(quantiles[0], quantile_levels.index(0.5))
     y_true = test_df["y"].values
     mae, rmse = calculate_metrics(y_pred, y_true)
@@ -98,7 +94,6 @@ def chronos2_forecast_model(y_df, model_name, save_dir, freq, forecast_horizon, 
     return mae, rmse
 
 
-# Full pipeline for Chronos-2
 def train_all_models(dataset_name, dataset, save_dir, freq, forecast_horizon, sampling_rate,
                      pipeline, device, level="L0", covariates=None, cyclic=False):
     setup_model_logger(save_dir)
@@ -173,7 +168,7 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", choices=["belgium", "germany", "london", "zonnedael"], default="belgium", help="Dataset to forecast.")
     parser.add_argument("--sampling_rates", "--sampling_rate", nargs="+", type=float, default=[25, 100/3, 50, 100], help="Sampling percentages to evaluate.")
     parser.add_argument("--runs", type=int, default=1, help="Number of runs (the model is deterministic).")
-    parser.add_argument("--model_id", default=DEFAULT_CHECKPOINT, help="Chronos-2 checkpoint ID.")
+    parser.add_argument("--model_id", default="amazon/chronos-2", help="Chronos-2 checkpoint ID.")
     parser.add_argument("--exog_level", "--exog-level", choices=list(("L0", "COV")), default="COV",
                         help="Covariate block: COV (day/hour + weather + price) or L0 (paper baseline).")
     parser.add_argument("--covariates", nargs="+", default=None,

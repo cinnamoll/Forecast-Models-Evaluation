@@ -1,10 +1,8 @@
-2026-11-22 00:32:39,794 - INFO - Logger initialized at results_covariate/results_london/Timestral/Sampling_33/COV/Run_1/training_log.txt
-2026-11-22 00:32:39,794 - INFO - ...Start Timestral forecasting...
-2026-11-22 00:32:39,795 - INFO - Forecasting London load
-2026-11-22 00:32:39,834 - INFO - london_load: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:32:39,835 - INFO - london_load: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:32:39,842 - INFO - london_load: context=5772 steps, horizon=64, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:32:41,298 - INFO - london_load - MAE: 0.0299, RMSE: 0.0429
-2026-11-22 00:32:41,601 - INFO - Saved model metrics to results_covariate/results_london/Timestral/Sampling_33/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:32:41,710 - INFO - ...End Timestral forecasting...
-2026-11-22 00:32:41,710 - INFO - Forecasting completed in 1.92 seconds.
+2026-11-28 17:15:24,111 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_london/Timestral/Sampling_33/COV/Run_1/training_log.txt
+2026-11-28 17:15:24,111 - INFO - ...Start Timestral forecasting...
+2026-11-28 17:15:24,111 - INFO - Forecasting London load
+2026-11-28 17:15:24,169 - INFO - london_load: context=5772 steps, horizon=64, covariates: 2 known-future, 5 past-only
+2026-11-28 17:15:26,797 - INFO - london_load - MAE: 0.0294, RMSE: 0.0426
+2026-11-28 17:15:27,080 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_london/Timestral/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:15:27,296 - INFO - ...End Timestral forecasting...
+2026-11-28 17:15:27,296 - INFO - Forecasting completed in 3.19 seconds.

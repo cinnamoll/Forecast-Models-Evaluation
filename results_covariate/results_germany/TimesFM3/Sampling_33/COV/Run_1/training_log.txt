@@ -1,9 +1,8 @@
-2026-11-22 00:31:47,261 - INFO - Logger initialized at results_covariate/results_germany/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
-2026-11-22 00:31:47,261 - INFO - ...Start TimesFM 3 forecasting...
-2026-11-22 00:31:47,261 - INFO - Forecasting Germany load
-2026-11-22 00:31:47,292 - INFO - germany_load: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:31:47,296 - INFO - germany_load: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:48,009 - INFO - germany_load - MAE: 0.0681, RMSE: 0.1708
-2026-11-22 00:31:48,374 - INFO - Saved model metrics to results_covariate/results_germany/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:31:48,505 - INFO - ...End TimesFM 3 forecasting...
-2026-11-22 00:31:48,505 - INFO - Forecasting completed in 1.24 seconds.
+2026-11-28 17:13:49,486 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_germany/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
+2026-11-28 17:13:49,486 - INFO - ...Start TimesFM 3 forecasting...
+2026-11-28 17:13:49,487 - INFO - Forecasting Germany load
+2026-11-28 17:13:49,546 - INFO - germany_load: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 5 past-only
+2026-11-28 17:13:50,357 - INFO - germany_load - MAE: 0.0683, RMSE: 0.1703
+2026-11-28 17:13:50,642 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_germany/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:13:50,847 - INFO - ...End TimesFM 3 forecasting...
+2026-11-28 17:13:50,847 - INFO - Forecasting completed in 1.36 seconds.

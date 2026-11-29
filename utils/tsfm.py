@@ -1,17 +1,7 @@
 """Input construction shared by the zero-shot foundation models.
 
-Chronos-2, Timestral and TimesFM 3 all want the same three things: a context,
-covariates that stop at the forecast origin, and covariates that extend over the
-horizon.  Building them in one place is what keeps those scripts — and their
-TimeSHAP explanations — measuring the same object.
-
-Roles decide the shape, not the file:
-
-* ``known_future`` (calendar, day-ahead price) is passed over ``context + horizon``;
-  the clock and the auction are known in advance, so this is not leakage.
-* ``past_only`` (weather, state of charge) is passed over the context only.  No
-  value after the origin is handed over, so the horizon behaves like persistence
-  rather than like a perfect weather forecast.
+``known_future`` blocks span ``context + horizon``, ``past_only`` blocks stop at the
+origin, so one builder keeps the scripts and their TimeSHAP games on one object.
 """
 
 from __future__ import annotations
@@ -24,10 +14,8 @@ from utils.covariates import scale_covariates
 def prepare_inputs(y_df: pd.DataFrame, roles: dict, level: str, horizon: int, scale_categorical: bool = False) -> dict:
     """Per-column arrays for one forecast of one series.
 
-    ``scale_categorical`` asks for a checkpoint with no integer-input channel
-    (TimesFM 3): the calendar codes are then min-max scaled like any other
-    continuous covariate instead of being kept as codes of an embedding table.
-    Chronos-2 and Timestral embed them, so they keep the default.
+    ``scale_categorical`` min-max scales the calendar codes for a checkpoint with no
+    integer channel (TimesFM 3); Chronos-2 and Timestral embed them.
     """
     feature_columns = [c for c in y_df.columns if c not in ("unique_id", "ds", "y")]
     context_end = len(y_df) - horizon
@@ -36,10 +24,7 @@ def prepare_inputs(y_df: pd.DataFrame, roles: dict, level: str, horizon: int, sc
 
     frame = y_df[feature_columns] if feature_columns else pd.DataFrame(index=y_df.index)
     if feature_columns and level != "L0":
-        # A scaled code is what a checkpoint without an embedding table needs:
-        # scale_covariates skips ``roles["categorical"]``, so that list is
-        # emptied for it and a raw ghi in W/m2 cannot dominate a
-        # temperature in Celsius.
+        # No embedding table: empty ``categorical`` so the codes get scaled too.
         scaling_roles = dict(roles, categorical=[]) if scale_categorical else roles
         frame = scale_covariates(frame, scaling_roles, train_end=context_end)
 
@@ -98,9 +83,8 @@ def _stack(block: dict, expected_length: int) -> np.ndarray | None:
 def chronos2_input(payload: dict) -> dict:
     """One ``Chronos2Pipeline`` input mapping.
 
-    ``future_covariates`` keys must be a subset of the ``past_covariates`` keys,
-    so the announced columns appear in both blocks and the measured ones only in
-    the past block.
+    ``future_covariates`` keys must be a subset of the ``past_covariates`` keys, so
+    the announced columns appear in both blocks and measured ones only in the past.
     """
     context_end = payload["context_end"]
     past_covariates = {}
@@ -124,11 +108,8 @@ def chronos2_input(payload: dict) -> dict:
 def timesfm3_covariates(payload: dict) -> dict:
     """``predict`` keyword arguments carrying the TimesFM 3 covariate channels.
 
-    TimesFM 3 has no embedding table and no ``future_covariates`` block: the
-    covariates enter as extra variates, ``(channels, context)`` for the
-    past-only columns and ``(channels, context + horizon)`` for the columns that
-    are known over the horizon.  An empty block is left out instead of being
-    passed as an empty array.
+    No embedding table and no ``future_covariates``: covariates are extra variates,
+    ``(channels, length)``, and an empty block is omitted rather than passed empty.
     """
     arguments = {}
     past_only = {**payload["past_numeric"], **payload["past_categorical"]}
@@ -165,9 +146,8 @@ def timestral_arguments(payload: dict) -> dict:
 def to_numpy(values, dtype=float):
     """``Tensor`` or array -> host ``numpy`` array.
 
-    A CUDA tensor cannot go through ``np.asarray`` (``TypeError: can't convert
-    cuda:0 device type tensor to numpy``), so every point-forecast extraction
-    goes through here: the same code then works on CPU and on GPU.
+    A CUDA tensor cannot go through ``np.asarray``, so every extraction goes here
+    and the same code works on CPU and GPU.
     """
     if hasattr(values, "detach"):
         values = values.detach()

@@ -1,0 +1,69 @@
+2026-11-29 10:17:57,051 - INFO - Logger initialized at /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_belgium/LightGBM/Sampling_100/COV/Run_1/training_log.txt
+2026-11-29 10:17:57,051 - INFO - Run 1: Start training LightGBM models (covariate level COV)...
+2026-11-29 10:17:57,124 - INFO - Run 1 - pv_house_1 - LightGBM
+2026-11-29 10:17:57,124 - INFO - Using random seed: 625947814
+2026-11-29 10:17:57,125 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:17:57,128 - INFO - target-history features: 16 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:17:57,128 - INFO - Training LightGBM model for pv_house_1 on 8544 samples (100.0% of original data)...
+2026-11-29 10:17:57,128 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:17:57,128 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:03,124 - INFO - pv_house_1 (LightGBM) - MAE: 0.0652, RMSE: 0.1131
+2026-11-29 10:18:03,392 - INFO - Run 1 - pv_house_2 - LightGBM
+2026-11-29 10:18:03,392 - INFO - Using random seed: 625954082
+2026-11-29 10:18:03,393 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:18:03,396 - INFO - target-history features: 16 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:03,396 - INFO - Training LightGBM model for pv_house_2 on 8544 samples (100.0% of original data)...
+2026-11-29 10:18:03,396 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:03,396 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:09,432 - INFO - pv_house_2 (LightGBM) - MAE: 0.0700, RMSE: 0.1232
+2026-11-29 10:18:09,575 - INFO - Run 1 - pv_house_3 - LightGBM
+2026-11-29 10:18:09,575 - INFO - Using random seed: 625960264
+2026-11-29 10:18:09,576 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:18:09,578 - INFO - target-history features: 16 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:09,578 - INFO - Training LightGBM model for pv_house_3 on 8544 samples (100.0% of original data)...
+2026-11-29 10:18:09,578 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:09,579 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:15,795 - INFO - pv_house_3 (LightGBM) - MAE: 0.0703, RMSE: 0.1234
+2026-11-29 10:18:15,938 - INFO - Run 1 - pv_house_4 - LightGBM
+2026-11-29 10:18:15,938 - INFO - Using random seed: 625966628
+2026-11-29 10:18:15,939 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-11-29 10:18:15,942 - INFO - target-history features: 16 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:15,942 - INFO - Training LightGBM model for pv_house_4 on 8544 samples (100.0% of original data)...
+2026-11-29 10:18:15,942 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:15,942 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:21,890 - INFO - pv_house_4 (LightGBM) - MAE: 0.0699, RMSE: 0.1201
+2026-11-29 10:18:22,105 - INFO - Run 1 - bess_house_1 - LightGBM
+2026-11-29 10:18:22,105 - INFO - Using random seed: 625972795
+2026-11-29 10:18:22,107 - INFO - lagged 6 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed, soc
+2026-11-29 10:18:22,109 - INFO - target-history features: 17 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:22,109 - INFO - Training LightGBM model for bess_house_1 on 8511 samples (100.0% of original data)...
+2026-11-29 10:18:22,109 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:22,109 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:28,764 - INFO - bess_house_1 (LightGBM) - MAE: 0.0742, RMSE: 0.1055
+2026-11-29 10:18:28,913 - INFO - Run 1 - bess_house_2 - LightGBM
+2026-11-29 10:18:28,913 - INFO - Using random seed: 625979603
+2026-11-29 10:18:28,914 - INFO - lagged 6 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed, soc
+2026-11-29 10:18:28,917 - INFO - target-history features: 17 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:28,917 - INFO - Training LightGBM model for bess_house_2 on 8511 samples (100.0% of original data)...
+2026-11-29 10:18:28,917 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:28,917 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:35,408 - INFO - bess_house_2 (LightGBM) - MAE: 0.1345, RMSE: 0.1731
+2026-11-29 10:18:35,556 - INFO - Run 1 - bess_house_3 - LightGBM
+2026-11-29 10:18:35,556 - INFO - Using random seed: 625986246
+2026-11-29 10:18:35,557 - INFO - lagged 6 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed, soc
+2026-11-29 10:18:35,560 - INFO - target-history features: 17 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:35,560 - INFO - Training LightGBM model for bess_house_3 on 8511 samples (100.0% of original data)...
+2026-11-29 10:18:35,560 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:35,560 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:41,730 - INFO - bess_house_3 (LightGBM) - MAE: 0.1013, RMSE: 0.1441
+2026-11-29 10:18:41,879 - INFO - Run 1 - bess_house_4 - LightGBM
+2026-11-29 10:18:41,879 - INFO - Using random seed: 625992569
+2026-11-29 10:18:41,881 - INFO - lagged 6 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed, soc
+2026-11-29 10:18:41,883 - INFO - target-history features: 17 column(s) (lags >= 192 steps): y_lag_192, y_lag_384, y_lag_672, y_mean_96, y_std_96, y_mean_672, y_std_672, y_delta_672
+2026-11-29 10:18:41,883 - INFO - Training LightGBM model for bess_house_4 on 8447 samples (100.0% of original data)...
+2026-11-29 10:18:41,884 - INFO - LightGBM tuned parameters: {'objective': 'regression', 'num_leaves': 113, 'learning_rate': 0.005532365769812087, 'n_estimators': 2400, 'min_data_in_leaf': 15, 'feature_fraction': 0.7912306860151599, 'bagging_fraction': 0.7050336008440594, 'metric': 'mae', 'bagging_freq': 1}
+2026-11-29 10:18:41,884 - INFO - LightGBM objective=regression metric=mae (n_estimators=2400, learning_rate=0.005532365769812087)
+2026-11-29 10:18:48,404 - INFO - bess_house_4 (LightGBM) - MAE: 0.0749, RMSE: 0.1018
+2026-11-29 10:18:48,501 - INFO - Saved model metrics to /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_belgium/LightGBM/Sampling_100/COV/Run_1/model_metrics_summary.csv
+2026-11-29 10:18:48,704 - INFO - Run 1: End training LightGBM models.
+2026-11-29 10:18:48,704 - INFO - Training completed in 51.65 seconds.

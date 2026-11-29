@@ -1,16 +1,11 @@
 """Per-dataset ERA5 sampling site.
 
-Only the site coordinates are here.  Data directories are spelled out where the
-fetch script writes them, and the covariate set itself (calendar + weather
-everywhere, soc / day_ahead_price for Belgium) is built in
-``utils/covariates.py``.
+The covariate set itself (calendar + weather, plus soc / day-ahead price for
+Belgium) is built in ``utils/covariates.py``.
 """
 
-# Coordinates are the point ERA5 is sampled at.  They are deliberately coarse:
-# for household load a 50 km error in temperature is well below the noise the
-# benchmark measures.  Belgium is exact (VUB Etterbeek campus), the other three
-# are regional approximations because the source datasets do not publish the
-# exact district.
+#: Coordinates are coarse on purpose: a 50 km error sits below the noise measured
+#: here.  Belgium is exact (VUB Etterbeek); the rest are regional approximations.
 SITES = {
     "belgium": {
         "site_id": "brussels",

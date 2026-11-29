@@ -1,18 +1,8 @@
 #!/usr/bin/env python
-"""Run plan: seven models, four datasets, up to four sampling rates, two levels.
+"""Run plan: every model x dataset x sampling rate x level, each in its conda env.
 
-The models live in three conda environments, so this script never imports torch,
-mxnet or lightgbm — it builds the command line of each run and executes it in the
-right environment, the same way the model scripts are meant to be called.
-
-A cell that already has its ``model_metrics_summary.csv`` is skipped, so a crash
-costs only the run that was in flight.
-
-Usage
------
-    python scripts/run_benchmark.py --dry-run
-    python scripts/run_benchmark.py --models LightGBM Chronos2 --datasets london
-    python scripts/run_benchmark.py --level L0 --force
+Cells that already hold ``model_metrics_summary.csv`` are skipped, so a crash
+costs only the run in flight.  ``--dry-run`` prints the plan without running it.
 """
 
 from __future__ import annotations
@@ -29,15 +19,9 @@ if str(PROJECT_ROOT) not in sys.path:
 from utils.protocol import DATASET_WINDOWS, runs_for, sampling_tag
 from utils.tuning import tuned_resolution
 
-#: Every model a cell may run: the tuned LightGBM baseline and the three zero-shot
+#: Every model a cell may run: the tuned LightGBM baseline plus three zero-shot
 #: checkpoints it is compared against.
 MODEL_ORDER = ("LightGBM", "Chronos2", "Timestral", "TimesFM3")
-
-#: Models whose refit accepts ``--params_json``; the zero-shot ones take none.
-#: Their parameters come from ``scripts/tune_optuna.py`` and are looked up through
-#: ``utils/tuning.py``: London runs on Zonnedael's search, Belgium's eight series
-#: on PV house 1's.
-TUNED_MODELS = ("LightGBM",)
 
 def cell_dir(dataset: str, model: str, sampling: float, level: str, results_dir) -> Path:
     base = PROJECT_ROOT / results_dir / f"results_{dataset}" / model / f"Sampling_{sampling_tag(sampling)}"
@@ -57,7 +41,6 @@ def completed_runs(dataset: str, model: str, sampling: float, level: str, result
 
 def command_for(dataset: str, model: str, sampling: float, level: str, results_dir,
                 covariates=None) -> list[str]:
-    # model -> (conda env, script, extra flags); the run is spawned in that env.
     specs = {
         "LightGBM": {"env": "statsml", "script": "models/models_statsml.py",
                      "flags": ["--models", "LightGBM"]},
@@ -72,20 +55,18 @@ def command_for(dataset: str, model: str, sampling: float, level: str, results_d
     parts.extend(spec["flags"])
     if covariates:
         parts.extend(["--covariates", *covariates])
-    # The parameters come from the tuning run of the *source* dataset, not of the
-    # dataset being run: London borrows Zonnedael's, Belgium's eight series
-    # borrow PV house 1's.  ``utils/tuning.py`` holds that map, and also decides
-    # whether the file of this sampling rate exists or the 100 % search is
-    # borrowed, so a cell with no source raises instead of training on defaults.
+    # Parameters come from the *source* dataset's search, not the one being run
+    # (London -> Zonnedael, Belgium -> PV house 1); ``utils/tuning.py`` holds that
+    # map and picks the exact-rate or the 100 % file.
     tuned, _tuned_at = tuned_resolution(PROJECT_ROOT/results_dir, model, dataset, level, sampling)
-    if model in TUNED_MODELS and tuned.exists():
+    if model in ("LightGBM",) and tuned.exists():
         parts.extend(["--params_json", str(tuned)])
     return parts
 
 
 def tuned_note(dataset: str, model: str, sampling: float, level: str, results_dir):
     """One line saying where a cell's parameters come from, or why it has none."""
-    if model not in TUNED_MODELS:
+    if model not in ("LightGBM",):
         return None
     tuned, tuned_at = tuned_resolution(PROJECT_ROOT / results_dir, model, dataset, level, sampling)
     if tuned_at is None:
@@ -115,9 +96,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     results_dir = args.results_dir.resolve()
 
-    # Every model may run at either level: the four trainable models are the
-    # transfer flow (COV = covariates + tuned parameters, L0 = the paper's
-    # baseline), the three checkpoints are zero-shot at both.
+    # Every model runs at either level: COV = covariates + tuned parameters,
+    # L0 = the paper's baseline.
     models = list(args.models) if args.models else list(MODEL_ORDER)
 
     executed = skipped = 0

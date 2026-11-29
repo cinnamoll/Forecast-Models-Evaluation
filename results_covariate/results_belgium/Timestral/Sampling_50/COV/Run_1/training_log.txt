@@ -1,39 +1,23 @@
-2026-11-22 00:31:10,919 - INFO - Logger initialized at results_covariate/results_belgium/Timestral/Sampling_50/COV/Run_1/training_log.txt
-2026-11-22 00:31:10,919 - INFO - ...Start Timestral forecasting...
-2026-11-22 00:31:10,919 - INFO - Forecasting PV
-2026-11-22 00:31:10,956 - INFO - PV_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:10,957 - INFO - PV_house_1: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:10,964 - INFO - PV_house_1: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:12,808 - INFO - PV_house_1 - MAE: 0.0822, RMSE: 0.1483
-2026-11-22 00:31:13,149 - INFO - PV_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:13,150 - INFO - PV_house_2: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:13,155 - INFO - PV_house_2: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:13,829 - INFO - PV_house_2 - MAE: 0.0847, RMSE: 0.1540
-2026-11-22 00:31:13,956 - INFO - PV_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:13,958 - INFO - PV_house_3: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:13,963 - INFO - PV_house_3: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:14,936 - INFO - PV_house_3 - MAE: 0.0873, RMSE: 0.1589
-2026-11-22 00:31:15,075 - INFO - PV_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:15,076 - INFO - PV_house_4: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:15,081 - INFO - PV_house_4: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:15,816 - INFO - PV_house_4 - MAE: 0.0876, RMSE: 0.1597
-2026-11-22 00:31:15,935 - INFO - Forecasting BESS
-2026-11-22 00:31:15,971 - INFO - BESS_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:15,972 - INFO - BESS_house_1: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:15,977 - INFO - BESS_house_1: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:16,803 - INFO - BESS_house_1 - MAE: 0.0700, RMSE: 0.1196
-2026-11-22 00:31:16,929 - INFO - BESS_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:16,930 - INFO - BESS_house_2: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:16,935 - INFO - BESS_house_2: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:17,914 - INFO - BESS_house_2 - MAE: 0.1106, RMSE: 0.1512
-2026-11-22 00:31:18,046 - INFO - BESS_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:18,047 - INFO - BESS_house_3: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:18,052 - INFO - BESS_house_3: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:18,646 - INFO - BESS_house_3 - MAE: 0.0997, RMSE: 0.1564
-2026-11-22 00:31:18,771 - INFO - BESS_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:31:18,772 - INFO - BESS_house_4: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:31:18,777 - INFO - BESS_house_4: context=4272 steps, horizon=96, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:31:19,759 - INFO - BESS_house_4 - MAE: 0.0607, RMSE: 0.1120
-2026-11-22 00:31:19,853 - INFO - Saved model metrics to results_covariate/results_belgium/Timestral/Sampling_50/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:31:20,174 - INFO - ...End Timestral forecasting...
-2026-11-22 00:31:20,174 - INFO - Forecasting completed in 9.25 seconds.
+2026-11-28 17:09:57,049 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_belgium/Timestral/Sampling_50/COV/Run_1/training_log.txt
+2026-11-28 17:09:57,049 - INFO - ...Start Timestral forecasting...
+2026-11-28 17:09:57,049 - INFO - Forecasting PV
+2026-11-28 17:09:57,093 - INFO - PV_house_1: context=4272 steps, horizon=96, covariates: 3 known-future, 5 past-only
+2026-11-28 17:09:59,577 - INFO - PV_house_1 - MAE: 0.0883, RMSE: 0.1604
+2026-11-28 17:09:59,933 - INFO - PV_house_2: context=4272 steps, horizon=96, covariates: 3 known-future, 5 past-only
+2026-11-28 17:10:00,348 - INFO - PV_house_2 - MAE: 0.0896, RMSE: 0.1634
+2026-11-28 17:10:00,564 - INFO - PV_house_3: context=4272 steps, horizon=96, covariates: 3 known-future, 5 past-only
+2026-11-28 17:10:00,980 - INFO - PV_house_3 - MAE: 0.0942, RMSE: 0.1721
+2026-11-28 17:10:01,195 - INFO - PV_house_4: context=4272 steps, horizon=96, covariates: 3 known-future, 5 past-only
+2026-11-28 17:10:01,611 - INFO - PV_house_4 - MAE: 0.0917, RMSE: 0.1678
+2026-11-28 17:10:01,794 - INFO - Forecasting BESS
+2026-11-28 17:10:01,832 - INFO - BESS_house_1: context=4272 steps, horizon=96, covariates: 3 known-future, 6 past-only
+2026-11-28 17:10:02,290 - INFO - BESS_house_1 - MAE: 0.0720, RMSE: 0.1197
+2026-11-28 17:10:02,508 - INFO - BESS_house_2: context=4272 steps, horizon=96, covariates: 3 known-future, 6 past-only
+2026-11-28 17:10:02,965 - INFO - BESS_house_2 - MAE: 0.1128, RMSE: 0.1523
+2026-11-28 17:10:03,184 - INFO - BESS_house_3: context=4272 steps, horizon=96, covariates: 3 known-future, 6 past-only
+2026-11-28 17:10:03,636 - INFO - BESS_house_3 - MAE: 0.0873, RMSE: 0.1351
+2026-11-28 17:10:03,844 - INFO - BESS_house_4: context=4272 steps, horizon=96, covariates: 3 known-future, 6 past-only
+2026-11-28 17:10:04,301 - INFO - BESS_house_4 - MAE: 0.0673, RMSE: 0.1175
+2026-11-28 17:10:04,475 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_belgium/Timestral/Sampling_50/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:10:04,827 - INFO - ...End Timestral forecasting...
+2026-11-28 17:10:04,827 - INFO - Forecasting completed in 7.78 seconds.

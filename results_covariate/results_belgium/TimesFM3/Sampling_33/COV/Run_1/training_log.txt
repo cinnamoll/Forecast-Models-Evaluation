@@ -1,31 +1,23 @@
-2026-11-22 00:30:33,592 - INFO - Logger initialized at results_covariate/results_belgium/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
-2026-11-22 00:30:33,592 - INFO - ...Start TimesFM 3 forecasting...
-2026-11-22 00:30:33,592 - INFO - Forecasting PV
-2026-11-22 00:30:33,618 - INFO - PV_house_1: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:33,622 - INFO - PV_house_1: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:34,321 - INFO - PV_house_1 - MAE: 0.0854, RMSE: 0.1510
-2026-11-22 00:30:34,637 - INFO - PV_house_2: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:34,641 - INFO - PV_house_2: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:35,188 - INFO - PV_house_2 - MAE: 0.0895, RMSE: 0.1627
-2026-11-22 00:30:35,297 - INFO - PV_house_3: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:35,301 - INFO - PV_house_3: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:35,825 - INFO - PV_house_3 - MAE: 0.0892, RMSE: 0.1586
-2026-11-22 00:30:35,943 - INFO - PV_house_4: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:35,947 - INFO - PV_house_4: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:36,469 - INFO - PV_house_4 - MAE: 0.0887, RMSE: 0.1589
-2026-11-22 00:30:36,562 - INFO - Forecasting BESS
-2026-11-22 00:30:36,585 - INFO - BESS_house_1: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:36,588 - INFO - BESS_house_1: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:37,111 - INFO - BESS_house_1 - MAE: 0.0656, RMSE: 0.1091
-2026-11-22 00:30:37,228 - INFO - BESS_house_2: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:37,231 - INFO - BESS_house_2: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:37,758 - INFO - BESS_house_2 - MAE: 0.1328, RMSE: 0.1824
-2026-11-22 00:30:37,865 - INFO - BESS_house_3: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:37,869 - INFO - BESS_house_3: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:38,400 - INFO - BESS_house_3 - MAE: 0.1144, RMSE: 0.1740
-2026-11-22 00:30:38,507 - INFO - BESS_house_4: covariate set restricted to hour, dayofweek, temperature, humidity, cloud_cover
-2026-11-22 00:30:38,510 - INFO - BESS_house_4: context=2848 steps (model reads 2848), horizon=64, covariates: 2 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:30:39,035 - INFO - BESS_house_4 - MAE: 0.0595, RMSE: 0.1046
-2026-11-22 00:30:39,121 - INFO - Saved model metrics to results_covariate/results_belgium/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:30:39,328 - INFO - ...End TimesFM 3 forecasting...
-2026-11-22 00:30:39,329 - INFO - Forecasting completed in 5.74 seconds.
+2026-11-28 17:11:01,627 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_belgium/TimesFM3/Sampling_33/COV/Run_1/training_log.txt
+2026-11-28 17:11:01,627 - INFO - ...Start TimesFM 3 forecasting...
+2026-11-28 17:11:01,628 - INFO - Forecasting PV
+2026-11-28 17:11:01,674 - INFO - PV_house_1: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 5 past-only
+2026-11-28 17:11:02,521 - INFO - PV_house_1 - MAE: 0.0903, RMSE: 0.1629
+2026-11-28 17:11:02,848 - INFO - PV_house_2: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 5 past-only
+2026-11-28 17:11:03,473 - INFO - PV_house_2 - MAE: 0.0939, RMSE: 0.1731
+2026-11-28 17:11:03,701 - INFO - PV_house_3: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 5 past-only
+2026-11-28 17:11:04,330 - INFO - PV_house_3 - MAE: 0.0942, RMSE: 0.1708
+2026-11-28 17:11:04,563 - INFO - PV_house_4: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 5 past-only
+2026-11-28 17:11:05,187 - INFO - PV_house_4 - MAE: 0.0928, RMSE: 0.1687
+2026-11-28 17:11:05,368 - INFO - Forecasting BESS
+2026-11-28 17:11:05,408 - INFO - BESS_house_1: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 6 past-only
+2026-11-28 17:11:06,085 - INFO - BESS_house_1 - MAE: 0.0708, RMSE: 0.1108
+2026-11-28 17:11:06,320 - INFO - BESS_house_2: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 6 past-only
+2026-11-28 17:11:06,993 - INFO - BESS_house_2 - MAE: 0.1390, RMSE: 0.1897
+2026-11-28 17:11:07,210 - INFO - BESS_house_3: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 6 past-only
+2026-11-28 17:11:07,890 - INFO - BESS_house_3 - MAE: 0.0917, RMSE: 0.1381
+2026-11-28 17:11:08,102 - INFO - BESS_house_4: context=2848 steps (model reads 2848), horizon=64, covariates: 3 known-future, 6 past-only
+2026-11-28 17:11:08,773 - INFO - BESS_house_4 - MAE: 0.0655, RMSE: 0.1109
+2026-11-28 17:11:08,951 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_belgium/TimesFM3/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:11:09,319 - INFO - ...End TimesFM 3 forecasting...
+2026-11-28 17:11:09,320 - INFO - Forecasting completed in 7.69 seconds.

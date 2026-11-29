@@ -1,12 +1,7 @@
-"""Open-Meteo ERA5 archive access (L2 source).
+"""Open-Meteo ERA5 archive access (L2 source): free, no key, hourly, back to 1940.
 
-Free, no API key, hourly, global, back to 1940 -- which is what makes the 2013
-datasets (London LCL, Zonnedael) and the 2024 Belgium/WPuQ windows usable with
-the same code path.
-
-The fetcher writes one CSV per site-year under ``data/exogenous/weather``;
-``utils/covariates.weather_frame`` reads those files back, so nothing that only
-trains a model imports this module.
+Writes one CSV per site-year under ``data/exogenous/weather`` that
+``utils.covariates.weather_frame`` reads back.
 """
 
 from pathlib import Path
@@ -25,7 +20,6 @@ HOURLY_VARIABLES = (
 
 
 def cache_path(site_id, year):
-    # data/exogenous/weather/<site>_<year>.csv, from utils/exogenous/sources/.
     weather_dir = Path(__file__).resolve().parents[3] / "data" / "exogenous" / "weather"
     return weather_dir / f"{site_id}_{int(year)}.csv"
 
@@ -46,8 +40,7 @@ def fetch_year(dataset_name, year, session=None):
         "timezone": "UTC",
         "models": "era5",
     }
-    # Imported here so reading cached weather (and every model run) does not
-    # require the HTTP client to be installed.
+    # Imported here so reading cached weather does not need the HTTP client.
     import requests
 
     response = (session or requests).get(

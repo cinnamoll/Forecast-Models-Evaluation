@@ -1,10 +1,8 @@
-2026-11-22 00:32:18,403 - INFO - Logger initialized at results_covariate/results_germany/Timestral/Sampling_100/COV/Run_1/training_log.txt
-2026-11-22 00:32:18,403 - INFO - ...Start Timestral forecasting...
-2026-11-22 00:32:18,403 - INFO - Forecasting Germany load
-2026-11-22 00:32:18,434 - INFO - germany_load: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
-2026-11-22 00:32:18,434 - INFO - germany_load: covariate set restricted to hour_sin, hour_cos, dayofweek_sin, dayofweek_cos, temperature, humidity, cloud_cover
-2026-11-22 00:32:18,439 - INFO - germany_load: context=8544 steps, horizon=192, covariates: 4 known-future, 3 past-only, 0 static dropped (no per-series channel in this checkpoint)
-2026-11-22 00:32:20,186 - INFO - germany_load - MAE: 0.0549, RMSE: 0.1449
-2026-11-22 00:32:20,538 - INFO - Saved model metrics to results_covariate/results_germany/Timestral/Sampling_100/COV/Run_1/model_metrics_summary.csv
-2026-11-22 00:32:20,674 - INFO - ...End Timestral forecasting...
-2026-11-22 00:32:20,674 - INFO - Forecasting completed in 2.27 seconds.
+2026-11-28 17:13:25,821 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_germany/Timestral/Sampling_100/COV/Run_1/training_log.txt
+2026-11-28 17:13:25,821 - INFO - ...Start Timestral forecasting...
+2026-11-28 17:13:25,821 - INFO - Forecasting Germany load
+2026-11-28 17:13:25,868 - INFO - germany_load: context=8544 steps, horizon=192, covariates: 2 known-future, 5 past-only
+2026-11-28 17:13:28,722 - INFO - germany_load - MAE: 0.0547, RMSE: 0.1453
+2026-11-28 17:13:29,026 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_germany/Timestral/Sampling_100/COV/Run_1/model_metrics_summary.csv
+2026-11-28 17:13:29,218 - INFO - ...End Timestral forecasting...
+2026-11-28 17:13:29,218 - INFO - Forecasting completed in 3.40 seconds.

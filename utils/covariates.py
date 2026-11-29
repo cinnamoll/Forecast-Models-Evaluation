@@ -1,37 +1,7 @@
-"""Exogenous covariates for the six improved models, and their roles.
+"""Exogenous covariates and the role split that keeps them leak-free.
 
-The improvement this module implements is one block of **calendar** features that
-every model receives, plus — where the dataset has them — measured weather, the
-day-ahead price and the BESS state of charge:
-
-    calendar   hour, dayofweek
-    weather    temperature, humidity, cloud_cover, ghi, wind_speed
-    price      day_ahead_price            (Belgium only)
-    state      soc                        (Belgium BESS only)
-
-The calendar columns are the ones the paper's loaders build
-(``utils/dataset_config.py``, ``hour`` and ``dayofweek``), so the baseline of the
-original table is reconstructed when ``level="L0"``.
-
-Role split (the part that decides whether a model leaks):
-
-* ``known_future`` — calendar and day-ahead price.  The clock is known in advance
-  and the auction clears a day ahead, so passing the horizon values is correct.
-* ``past_only`` — weather and state of charge.  These are *measured*, so no value
-  after the forecast origin may enter the model; they are offered over the
-  context only.  The horizon therefore behaves like persistence even though no
-  model is ever handed a persisted number: the channel simply stops at the
-  origin.
-
-Data sources, all under ``data/exogenous``:
-
-* ``weather/<site>.csv`` — hourly reanalysis (Open-Meteo ERA5 archive), one file
-  per dataset.  Hourly values are linearly interpolated onto the series grid;
-  interpolation only ever brackets two *observations*, and nothing after the
-  forecast origin is used, so it does not create look-ahead.
-* ``Belgium/<house dir>/day_ahead_prices.csv`` — 15-minute, EUR/kWh.
-* ``Belgium/<house dir>/soc.csv`` — 15-minute state of charge.  Readings outside
-  ``[0, 1]`` are sensor glitches and are treated as missing.
+``known_future`` (calendar, day-ahead price) spans the horizon; ``past_only``
+(weather, BESS soc) stops at the origin.  Sources live under ``data/exogenous``.
 """
 
 from __future__ import annotations
@@ -40,7 +10,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-#: Raw weather columns -> feature names used by every model.
+#: Raw ERA5 column -> model feature name.
 WEATHER_COLUMNS = {
     "temperature_2m": "temperature",
     "relative_humidity_2m": "humidity",
@@ -50,41 +20,23 @@ WEATHER_COLUMNS = {
 }
 
 CALENDAR_COLUMNS = ("hour", "dayofweek")
-#: Covariate players of the TimeSHAP game.  ``temperature`` stands here instead of
-#: ``ghi``: on these series the ablation effect of ``temperature`` stayed under 4 %
-#: (removing it even helped on three of four model/series pairs) while ``ghi`` cost
-#: Timestral +3.7 % on Belgium PV, so this set fits load series and gives up the
-#: irradiance channel a PV checkpoint leans on.  Pass ``--covariates`` to get it back.
+#: ``temperature`` stands in for ``ghi``: it ablates under 4 % here, while ``ghi``
+#: cost Timestral +3.7 % on Belgium PV.  ``--covariates`` gives it back.
 TIMESHAP_COLUMNS = ("hour", "dayofweek", "humidity", "temperature", "cloud_cover")
 
-#: Calendar codes that can be carried as a continuous cyclic pair instead of an
-#: integer code: ``base -> (period in the column's own units, period in days)``.
-#:
-#: A checkpoint with an embedding table wants the integer code; a checkpoint that
-#: reads covariates as numbers wants a smooth, zero-mean, bounded channel — and
-#: for one of them (Timestral) an integer *categorical* code is worse than useless,
-#: because it is target-encoded into an hour-of-day climatology that a relabeling of
-#: the clock cannot move (``phi ≡ 0`` exactly).  ``period_days`` is only used to
-#: size the counterfactual: the hour-of-day background of a weekly column has to be
-#: shifted half a *week*, not half a day.
+#: ``base -> (period in the column's own units, period in days)``.  A checkpoint
+#: with an embedding table wants the integer code; a numeric reader wants the pair.
 CYCLIC_CALENDAR = {"hour": (24.0, 1), "dayofweek": (7.0, 7)}
 
-#: Suffixes of the two columns that replace one cyclic calendar code.
 CYCLIC_SUFFIXES = ("_sin", "_cos")
 
 
 def cyclic_columns(base: str) -> tuple:
-    """The two column names that replace the cyclic code ``base``."""
     return tuple(f"{base}{suffix}" for suffix in CYCLIC_SUFFIXES)
 
 
 def base_variable(column: str) -> str:
-    """``hour_sin`` -> ``hour``; any other column name is returned unchanged.
-
-    The TimeSHAP player set is one player per *variable*, so the pair of columns a
-    cyclic encoding needs must not be scored as two independent players (Shapley
-    would split the credit between two exact functions of each other).
-    """
+    """``hour_sin`` -> ``hour``; TimeSHAP scores one player per variable, not column."""
     for suffix in CYCLIC_SUFFIXES:
         if column.endswith(suffix):
             return column[: -len(suffix)]
@@ -92,12 +44,7 @@ def base_variable(column: str) -> str:
 
 
 def expand_cyclic_names(columns, cycles: dict) -> list:
-    """``hour`` -> ``hour_sin, hour_cos`` for the columns a cyclic transform replaced.
-
-    A caller that asks for the base name (the one the dataset has, and the one every
-    report and plan already uses) keeps working after ``--cyclic``: the name is
-    expanded only when that pair actually exists in ``cycles``.
-    """
+    """``hour`` -> ``hour_sin, hour_cos``, only when that pair exists in ``cycles``."""
     expanded = []
     for name in columns:
         pair = cyclic_columns(name) if base_variable(name) == name else ()
@@ -106,12 +53,7 @@ def expand_cyclic_names(columns, cycles: dict) -> list:
 
 
 def rows_per_day(frame: pd.DataFrame) -> int:
-    """Rows per day of a frame, measured on its own ``ds`` column.
-
-    The benchmark subsamples each dataset at its own base resolution, so the number
-    of rows in a day cannot be assumed: London carries 30-minute data (12 rows a day
-    at sampling 25 %) while the others carry 15-minute data (24 rows a day).
-    """
+    """Rows per day, measured on ``ds``: London is 30-minute data, the others 15."""
     if "ds" not in frame.columns:
         raise KeyError("a frame without a 'ds' column has no measurable day length")
     step = pd.to_datetime(pd.Series(frame["ds"])).diff().median()
@@ -123,15 +65,8 @@ def rows_per_day(frame: pd.DataFrame) -> int:
 def cyclic_calendar(frame: pd.DataFrame, columns=None, steps_per_day: int = 24) -> tuple:
     """Replace integer calendar codes by ``(sin, cos)`` on the natural period.
 
-    Returns ``(frame, cycles)`` where ``cycles`` maps each new column to the length of
-    its cycle **in rows**, which is what ``utils.timeshap.periodic_background`` needs
-    to build a counterfactual of "half a cycle later" — 12 hours for ``hour``, 3.5
-    days for ``dayofweek``.
-
-    The pairs are continuous, zero-centred and bounded, so a checkpoint that reads
-    covariates as numbers sees the clock as a phase instead of as a sawtooth that
-    jumps at midnight; and because they are numeric they reach every model through
-    the *numeric* covariate channel, never through a categorical/embedding one.
+    Returns ``(frame, cycles)``, ``cycles`` mapping each new column to its cycle
+    length in rows, which ``utils.timeshap.periodic_background`` reads.
     """
     columns = tuple(CYCLIC_CALENDAR if columns is None else columns)
     present = [c for c in columns if c in frame.columns]
@@ -154,12 +89,7 @@ def cyclic_calendar(frame: pd.DataFrame, columns=None, steps_per_day: int = 24) 
 
 
 def calendar_frame(index: pd.DatetimeIndex) -> pd.DataFrame:
-    """The paper's day/hour block, one column per feature.
-
-    Definitions are copied from ``utils/dataset_config.py`` so the ``L0`` run
-    reproduces the original design: ``hour`` is the hour of the day and
-    ``dayofweek`` runs Monday..Sunday as 0..6.
-    """
+    """The paper's day/hour block; ``dayofweek`` runs Monday..Sunday as 0..6."""
     index = pd.DatetimeIndex(index)
     return pd.DataFrame(
         {
@@ -170,22 +100,14 @@ def calendar_frame(index: pd.DatetimeIndex) -> pd.DataFrame:
     )
 
 
-# ---------------------------------------------------------------------- weather
-
 def _naive(index: pd.DatetimeIndex) -> pd.DatetimeIndex:
-    """Drop the timezone: the exogenous archives are stored on wall clock.
-
-    The paper's loaders treat every dataset on its own wall clock (London and
-    Zonnedael are local 2013 timestamps), so the exogenous files are joined the
-    same way instead of being shifted by a timezone rule they never had.
-    """
+    """Drop the timezone: the exogenous archives are stored on wall clock."""
     index = pd.DatetimeIndex(index)
     return index.tz_localize(None) if index.tz is not None else index
 
 
 def weather_frame(dataset: str, index: pd.DatetimeIndex) -> pd.DataFrame:
     """Hourly reanalysis interpolated onto ``index``, one column per feature."""
-    # dataset -> weather file under data/exogenous/weather.
     path = (Path(__file__).resolve().parents[1] / "data" / "exogenous" / "weather" / {
         "belgium": "brussels_2024.csv",
         "germany": "lower_saxony_approx_2024.csv",
@@ -203,16 +125,13 @@ def weather_frame(dataset: str, index: pd.DatetimeIndex) -> pd.DataFrame:
     target = _naive(index)
     grid = raw[present].reindex(raw.index.union(target)).interpolate(method="time")
     values = grid.reindex(target)[present].rename(columns=WEATHER_COLUMNS)
-    # Edges only: a linear gap in the middle of the archive stays NaN so a
-    # missing measurement can never be disguised as data.
+    # Edges only: a gap inside the archive stays NaN rather than becoming data.
     values = values.ffill().bfill()
     if values.isna().any().any():
         raise ValueError(f"{path.name} leaves NaN inside {target[0]} .. {target[-1]}")
     values.index = pd.DatetimeIndex(index)
     return values
 
-
-# ------------------------------------------------------------------------ price
 
 def _belgium_house_dir(house: int) -> Path:
     root = Path(__file__).resolve().parents[1] / "data" / "exogenous" / "Belgium"
@@ -223,12 +142,7 @@ def _belgium_house_dir(house: int) -> Path:
 
 
 def price_frame(dataset: str, house: int | None, index: pd.DatetimeIndex) -> pd.DataFrame:
-    """Day-ahead price aligned to ``index``.
-
-    Only Belgium has a traded day-ahead series in this release; the 2013 datasets
-    do not, and returning an empty frame is the honest answer rather than a
-    silent zero column.
-    """
+    """Day-ahead price aligned to ``index``; Belgium only, empty frame elsewhere."""
     if dataset != "belgium" or house is None:
         return pd.DataFrame(index=index)
     path = _belgium_house_dir(house) / "day_ahead_prices.csv"
@@ -238,22 +152,17 @@ def price_frame(dataset: str, house: int | None, index: pd.DatetimeIndex) -> pd.
     column = [c for c in raw.columns if c != "datetime"][0]
     series = raw.set_index("datetime")[column].sort_index().astype(float)
     target = _naive(index)
-    # The auction price is constant per hour: hold the last cleared value rather
-    # than interpolate, which would invent prices between two auctions.
+    # Constant per hour: hold the last cleared value, never interpolate a price.
     aligned = series.reindex(series.index.union(target)).ffill().bfill().reindex(target)
     frame = pd.DataFrame({"day_ahead_price": aligned.to_numpy()}, index=pd.DatetimeIndex(index))
     return frame
 
 
-# ------------------------------------------------------------------ state of charge
-
 def soc_frame(dataset: str, house: int | None, task: str, index: pd.DatetimeIndex) -> pd.DataFrame:
     """BESS state of charge, BESS tasks only.
 
-    Readings outside [0, 1] are sensor glitches (the released file reaches 6.5);
-    they are treated as missing and carried forward, which is what a controller
-    would see.  The column is past-only: the state at the origin is known, the
-    state inside the horizon is not.
+    Readings outside [0, 1] are sensor glitches (the released file reaches 6.5):
+    they are kept as missing and carried forward, as a controller would see them.
     """
     if dataset != "belgium" or house is None or task != "battery":
         return pd.DataFrame(index=index)
@@ -272,21 +181,15 @@ def soc_frame(dataset: str, house: int | None, task: str, index: pd.DatetimeInde
     return pd.DataFrame({"soc": aligned.to_numpy()}, index=pd.DatetimeIndex(index))
 
 
-# ------------------------------------------------------------------- assembly
-
 def roles_for(frame: pd.DataFrame) -> dict:
-    """Split the covariate columns of ``frame`` by role.
+    """Split the covariate columns by role.
 
-    ``known_future`` are the columns a model may see over the horizon (calendar
-    plus the day-ahead price); everything else measured is ``past_only``.
+    ``known_future`` may be read over the horizon (calendar plus day-ahead price),
+    everything else measured is ``past_only``.
     """
-    # Calendar and the auction are known in advance; the price is Belgium-only.
-    # The cyclic pair of a calendar code is calendar too - and it must stay out of
-    # ``categorical`` so that it reaches every model as a number, not as a code to
-    # embed or target-encode.
+    # Cyclic pairs stay out of ``categorical`` so they reach a model as a number.
     calendar_names = tuple(name for base in CYCLIC_CALENDAR for name in cyclic_columns(base))
     known_future_columns = CALENDAR_COLUMNS + calendar_names + ("day_ahead_price",)
-    # Codes the models embed or target-encode instead of scaling.
     categorical_columns = CALENDAR_COLUMNS
 
     known_future, past_only, categorical = [], [], []
@@ -307,11 +210,8 @@ def roles_for(frame: pd.DataFrame) -> dict:
 def restrict_columns(frame: pd.DataFrame, roles: dict, keep) -> tuple:
     """Keep ``keep`` covariate columns and re-derive the roles.
 
-    Returns ``(frame, roles)`` with the ``unique_id``/``ds``/``y`` labels intact,
-    so a caller can shrink the covariate set and then build the game or the model
-    input from the result.  The roles are recomputed rather than filtered, because
-    a dropped column must disappear from ``known_future``/``past_only``/
-    ``categorical`` alike - otherwise ``prepare_inputs`` would still ask for it.
+    Roles are recomputed, not filtered: a dropped column must leave every list at
+    once, or ``prepare_inputs`` would still ask for it.
     """
     missing = [column for column in keep if column not in frame.columns]
     if missing:
@@ -320,9 +220,7 @@ def restrict_columns(frame: pd.DataFrame, roles: dict, keep) -> tuple:
     wanted = set(keep)
     labels = [c for c in ("unique_id", "ds", "y") if c in frame.columns]
     pruned = frame[labels + [c for c in frame.columns if c in wanted]]
-    # Roles describe covariates; the labels are carried along for the caller but are
-    # not channels (they would otherwise land in ``past_only`` and be handed to a
-    # model as features).
+    # Labels are carried for the caller but are not channels.
     covariates = [c for c in pruned.columns if c not in ("unique_id", "ds", "y")]
     if not covariates:
         return pruned, {"known_future": [], "past_only": [], "categorical": []}
@@ -333,10 +231,7 @@ def build_covariates(dataset: str, index: pd.DatetimeIndex, task: str,
                      level: str = "COV", house: int | None = None):
     """Covariate frame aligned to ``index`` plus its role split.
 
-    ``level="L0"`` returns the paper's baseline: the calendar block only, and for
-    a direct multi-step regressor the two columns the original loaders used
-    (``hour``, plus ``dayofweek`` for Zonnedael).  ``level="COV"`` returns
-    everything the dataset has.
+    ``level="L0"`` is the paper's baseline, the calendar block only.
     """
     index = pd.DatetimeIndex(index)
     if level not in ("L0", "COV"):
@@ -360,18 +255,10 @@ def build_covariates(dataset: str, index: pd.DatetimeIndex, task: str,
 
 def attach_block(frame: pd.DataFrame, dataset: str, house: int | None, task: str,
                  column: str) -> pd.DataFrame:
-    """Append one optional covariate block that the task gate skipped.
+    """Append one optional block that the task gate skipped (``soc``, price).
 
-    ``soc`` is scoped to BESS tasks and ``day_ahead_price`` to Belgium, so a PV or
-    load series never carries ``soc``.  An explicit request for such a column (the
-    explainer's ``--covariates``) still has to be honoured, otherwise the game
-    cannot pit price against state of charge.  The frame gains the channel here,
-    which means the explained model is the one *with* that channel - a different
-    input mapping from the benchmark's own run for that series, and the report has
-    to say so.
-
-    Raises ``KeyError`` when the dataset genuinely has no such file, with the list
-    of columns that are available.
+    The explained model then runs *with* that channel, unlike the benchmark's own
+    run for the series, and the report has to say so.
     """
     index = pd.DatetimeIndex(frame["ds"])
     builders = {
@@ -393,12 +280,10 @@ def attach_block(frame: pd.DataFrame, dataset: str, house: int | None, task: str
 
 
 def scale_covariates(frame: pd.DataFrame, roles: dict, train_end: int) -> pd.DataFrame:
-    """Min-max scale continuous covariates to [0, 1] on the training rows.
+    """Min-max scale continuous covariates to [0, 1] on rows before ``train_end``.
 
-    Neural models need bounded inputs; a raw ``ghi`` in W/m2 next to a
-    temperature of 5 C would otherwise dominate the first layer.  The bounds are
-    taken from rows ``< train_end`` only, so the scaling cannot import the test
-    range.  Categorical codes are left as integers because the models embed them.
+    Bounds come from the training rows only, so the test range cannot leak in;
+    categorical codes stay integers because the models embed them.
     """
     scaled = frame.copy()
     for column in frame.columns:
@@ -417,16 +302,9 @@ def scale_covariates(frame: pd.DataFrame, roles: dict, train_end: int) -> pd.Dat
 def shift_past_only(frame: pd.DataFrame, roles: dict, points: int) -> pd.DataFrame:
     """Lag every past-only column by ``points`` steps.
 
-    A direct multi-step regressor predicts row ``t`` from row ``t``'s covariates,
-    so a measured covariate must be the value a forecaster had at the origin:
-    ``t - horizon``.  Without the shift the model would read tomorrow's weather
-    while predicting tomorrow.
-
-    Call this **after** subsampling.  ``points`` is a number of rows of ``frame``,
-    so shifting a full-resolution frame and subsampling afterwards moves the
-    columns by fewer steps than the horizon: at 33 % every ``horizon`` points of
-    a 192-point horizon lands on 21 of the 64 subsampled steps actually
-    forecast, which leaks the remaining two thirds of the window.
+    A row at ``t`` predicts from ``t``'s covariates, so a measured one must be the
+    value known at the origin, ``t - horizon``.  Call it after subsampling:
+    ``points`` counts rows of ``frame``.
     """
     if points <= 0 or not roles["past_only"]:
         return frame
@@ -447,21 +325,8 @@ def points_per_day(index) -> int:
 def target_features(y: pd.Series, horizon: int, per_day: int) -> pd.DataFrame:
     """Lag and rolling features of the target, all known at the forecast origin.
 
-    A direct multi-step regressor reads the covariates of the row it predicts, so
-    the row for ``t`` stands at origin ``t - horizon`` (that is what
-    ``shift_past_only`` enforces for the measured covariates).  Every column here
-    is therefore built with a lag of **at least** ``horizon`` points:
-    ``y_lag_k`` carries ``y[t-k]`` and the rolling windows end at ``t - horizon``.
-    A lag shorter than the horizon would read the future and is filtered out.
-
-    These columns exist because a sequence model gets the same information for
-    free from its context window; a tabular model has to be handed it.  Nothing
-    here is an exogenous covariate — the names start with ``y_`` so the player
-    set of an explanation can never mistake them for one.
-
-    The first ``max lag`` rows stay NaN rather than being back-filled: the series
-    has no history there, and a filled value would be a future observation of the
-    lag itself.  LightGBM routes NaN rows through the default branch.
+    Every lag is at least ``horizon``; leading NaNs stay NaN (no history there),
+    and the ``y_`` prefix keeps the columns out of the TimeSHAP player set.
     """
     lags = sorted({lag for lag in (horizon, 2 * horizon, per_day, 2 * per_day, 7 * per_day)
                    if lag >= horizon})
@@ -490,9 +355,8 @@ def attach_target_features(frame: pd.DataFrame, y: pd.Series, horizon: int,
 def column_groups(columns) -> dict:
     """``column -> block name`` for the TimeSHAP player set.
 
-    Grouping is physical, not syntactic: ``ghi`` and ``cloud_cover`` both describe
-    the sky and are scored as one player, so Shapley does not split credit between
-    two channels that carry the same information.
+    Grouping is physical, not syntactic: ``ghi`` and ``cloud_cover`` are one
+    player, so Shapley cannot split credit between two channels of one signal.
     """
     feature_groups = {
         "time_of_day": ("hour",) + cyclic_columns("hour"),

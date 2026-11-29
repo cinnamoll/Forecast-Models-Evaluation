@@ -1,32 +1,8 @@
 #!/usr/bin/env python
-"""Optuna hyper-parameter search for the four trainable models.
+"""Optuna hyper-parameter search for LightGBM, ranked by MAE (the table's metric).
 
-Spaces are the ones of ``plan/plan_updated.md`` section 5, adjusted where the
-script itself was hiding a result.  The contract:
-
-* the metric is MAE, because MAE is the table's metric -- the *loss* stays the
-  model's own: LightGBM keeps the paper's default L2, and the search ranks those
-  models by MAE;
-* the search runs on a 14-day validation block that ends exactly where the test
-  window starts, and the windows are anchored backwards from that edge, so the
-  window next to the test block is always evaluated;
-* at most 30 trials and 3 hours per session (whichever comes first), with
-  Optuna's median pruner and an SQLite study so a session that dies can be
-  resumed;
-* the search runs on ``germany`` (WPuQ), ``zonnedael9`` (Klant 9) and
-  ``belgium_pv1`` (Belgium PV house 1) only; ``utils/tuning.py`` maps the ten
-  reported cells that borrow those parameters, so a parameter resting on the edge
-  of its space is reported instead of being silently transferred.
-
-Only the LightGBM baseline is tuned: the three zero-shot checkpoints stay
-zero-shot, and the deep baselines they are compared against are no longer part of
-this study.  LightGBM needs no GPU, so the script runs in the environment that
-holds it (``statsml``).
-
-Example
--------
-    conda run -n statsml python scripts/tune_optuna.py \
-        --model LightGBM --dataset germany --level COV --sampling 25 --trials 30
+The search runs on three single 15-minute series (germany, zonnedael9,
+belgium_pv1) and ``utils/tuning.py`` maps the cells that borrow those parameters.
 """
 
 from __future__ import annotations
@@ -50,17 +26,12 @@ from utils.protocol import (freq_for, horizon_for, sampling_tag, step_minutes,
                             steps_per_day, validation_windows)
 from utils.tuning import SPACE_VERSION, TUNE_SETS, transfer_targets
 
-#: Neural models evaluate the ``DL_WINDOWS`` validation windows closest to the
-#: test block (one fit each); LightGBM is cheap enough to use all of them.
+#: Neural models fit only the ``DL_WINDOWS`` windows closest to the test block;
+#: LightGBM is cheap enough to use all of them.
 DL_WINDOWS = 2
 
-#: The single series each tuning set is made of.
-ZONNEDAEL_CUSTOMER = 9
-BELGIUM_PV_HOUSE = 1
-
-#: Alias -> tuning set.  Only the three tuning sets are accepted: London is
-#: half-hourly and Belgium's other seven series are reported cells, not tuning
-#: data, so admitting them here would quietly change what "tuned" means.
+#: Alias -> tuning set.  Only the three single 15-minute series are accepted, so
+#: admitting a half-hourly or multi-series dataset cannot change what "tuned" means.
 DATASET_ALIASES = {
     "germany": "germany",
     "WPuQ": "germany",
@@ -74,31 +45,12 @@ DATASET_ALIASES = {
     "Belgium": "belgium_pv1",
 }
 
-#: Tuning set -> the key ``utils/protocol.py`` uses for its native step.
-NATIVE_DATASET = {"germany": "germany", "zonnedael9": "zonnedael", "belgium_pv1": "belgium"}
-
-#: At ``level="L0"`` the loaders return no covariates (that is the paper's
-#: baseline for the neural models) and the 1D loaders rebuild the calendar
-#: themselves; this is the block they use.
-L0_CALENDAR = {
-    "germany": ("hour",),
-    "zonnedael9": ("hour", "dayofweek"),
-    "belgium_pv1": ("hour",),
-}
-
-
-# ----------------------------------------------------------------------- spaces
 
 def suggest_lightgbm(trial) -> dict:
-    """LightGBM, now on the loss the tables report.
+    """LightGBM space.  ``objective`` is searched because every table scores MAE.
 
-    ``objective`` *is* searched: the paper's refit left it on the default L2, but
-    every table in this repo scores MAE, so L1 is a legitimate candidate and the
-    search decides with the same metric the paper uses.  ``lambda_l1``/``lambda_l2``
-    stay out: with a min-max target every leaf output is bounded by 1 and LightGBM
-    soft-thresholds leaf outputs with ``lambda_l1``, so any value at or above 1
-    collapses the tree to a constant -- the dimension was a switch between
-    "normal" and "predict the mean", not a regularisation knob.
+    ``lambda_l1``/``lambda_l2`` stay out: with a min-max target any value >= 1
+    collapses the tree to a constant, so the dimension is not a regularisation knob.
     """
     return {
         "objective": trial.suggest_categorical("objective", ["regression_l1", "regression"]),
@@ -115,14 +67,11 @@ SUGGESTERS = {
     "LightGBM": suggest_lightgbm,
 }
 
-#: Values every trial gets, whatever it sampled.  They are not suggestions, so
-#: Optuna never stores them in ``best_params``; writing them into the JSON keeps
-#: the file able to reproduce the tuned model on its own.
+#: Values every trial gets, whatever it sampled; Optuna never stores them in
+#: ``best_params``, so writing them into the JSON keeps the file self-reproducing.
 FIXED_PARAMS = {
-    # ``metric`` only steers LightGBM's own logging/early stopping, never the fit;
-    # the objective is now searched (``suggest_lightgbm``).  ``bagging_freq`` has to
-    # travel with ``bagging_fraction`` or a consumer that builds the estimator
-    # from this file alone silently disables bagging.
+    # ``metric`` only steers LightGBM's logging/early stopping; ``bagging_freq`` has
+    # to travel with ``bagging_fraction`` or a consumer of this file loses bagging.
     "LightGBM": {"metric": "mae", "bagging_freq": 1},
 }
 
@@ -137,12 +86,9 @@ def expand_params(model: str, params: dict) -> dict:
 def boundary_hits(study, rel_tol: float = 0.05) -> list:
     """Parameters whose best value sits on the edge of its own distribution.
 
-    Read from ``study.best_trial.distributions`` rather than from a hand-copied
-    table of the space: the previous duplicate had already drifted (a categorical
-    searched over four values but checked against three, so the fourth was never
-    reported as an edge hit).  Categorical spaces with two choices are skipped -- every
-    draw is an edge there -- and numeric spaces use a relative tolerance of
-    ``rel_tol`` of the range, in log space when the distribution is log-scaled.
+    Read from ``study.best_trial.distributions`` (a hand-copied copy had drifted);
+    two-choice categoricals are skipped, numerics use ``rel_tol`` of the range, in
+    log space when the distribution is log-scaled.
     """
     hits = []
     for name, dist in study.best_trial.distributions.items():
@@ -167,48 +113,34 @@ def boundary_hits(study, rel_tol: float = 0.05) -> list:
     return sorted(hits)
 
 
-# ------------------------------------------------------------------------- data
-
 def load_frame(dataset: str, level: str):
-    """Long frame of the tuning series at the covariate level being searched.
-
-    Every tuning set is one series on a 15-minute grid: a search over four
-    Belgian houses at once would spend the budget on the house the parameter set
-    fits best, and a half-hourly series would put the tune-time frequency label
-    out of step with every other cell.
-    """
+    """Long frame of the tuning set's single series at the covariate level searched."""
     from utils.dataset_config import DatasetBelgiumNF, DatasetGermanyNF, DatasetZonnedaelNF
 
-    # The raw 2024 files are UTC (`2024-01-01T00:00:00Z`), so the filter has to
-    # compare tz-aware timestamps; ``_attach_covariates`` strips the zone from
-    # ``ds`` afterwards, which is why nothing downstream sees it.
+    # The raw 2024 files are UTC, so the filter compares tz-aware timestamps;
+    # ``_attach_covariates`` strips the zone from ``ds`` afterwards.
     start = pd.Timestamp("2024-01-01 00:00:00", tz="UTC")
     end = pd.Timestamp("2024-04-01 00:00:00", tz="UTC")
     if dataset == "germany":
         frame = DatasetGermanyNF().get_inputs_for_load(start, end, level=level)
     elif dataset == "zonnedael9":
-        frame = DatasetZonnedaelNF().get_inputs_for_zonnedael_consumption(
-            ZONNEDAEL_CUSTOMER, level=level)
+        frame = DatasetZonnedaelNF().get_inputs_for_zonnedael_consumption(9, level=level)
     elif dataset == "belgium_pv1":
-        frame = DatasetBelgiumNF().get_inputs_for_pv(BELGIUM_PV_HOUSE, start, end, level=level)
+        frame = DatasetBelgiumNF().get_inputs_for_pv(1, start, end, level=level)
     else:
         raise ValueError(f"{dataset!r} is not a tuning set; known: {', '.join(TUNE_SETS)}")
     return frame.reset_index(drop=True)
 
 
 def l0_features(frame, dataset: str):
-    """The paper's ``L0`` block for the direct multi-step models.
+    """Calendar block used at ``L0``, where the loaders return no covariates.
 
-    ``level="L0"`` returns no covariates from the loaders — that is the paper's
-    baseline for the neural models — and the 1D loaders rebuild the calendar
-    themselves.  Without this the LightGBM branch would train on zero columns.
+    Without it the LightGBM branch would train on zero columns.
     """
     calendar = calendar_frame(pd.DatetimeIndex(frame["ds"]))
-    return calendar[list(L0_CALENDAR[dataset])].reset_index(drop=True)
+    l0 = {"germany": ("hour",), "zonnedael9": ("hour", "dayofweek"), "belgium_pv1": ("hour",)}
+    return calendar[list(l0[dataset])].reset_index(drop=True)
 
-
-
-# -------------------------------------------------------------------- objectives
 
 def _report(trial, value: float, step: int) -> None:
     """Feed the pruner; the caller still owns the value it returns."""
@@ -255,9 +187,8 @@ def build_study(storage: str, name: str, seed: int):
         storage=storage,
         direction="minimize",
         sampler=optuna.samplers.TPESampler(seed=seed),
-        # ``n_warmup_steps=0``: with the training budget no longer searched, the
-        # value at a given window is comparable across trials, so the first
-        # window of a trial can already prune the rest of it.
+        # ``n_warmup_steps=0``: every window is comparable across trials, so the
+        # first one can already prune.
         pruner=optuna.pruners.MedianPruner(n_startup_trials=5, n_warmup_steps=0,
                                            n_min_trials=3),
         load_if_exists=True,
@@ -339,9 +270,8 @@ def save_result(model: str, dataset: str, level: str, sampling: float, study, fr
 def time_limit_callback(max_hours: float):
     """Stop the study after ``max_hours`` of **this** session.
 
-    The limit is per session on purpose: a resumed study cannot know what the
-    previous sessions spent, so ``used.hours`` in the JSON accumulates and this
-    callback only bounds one sitting.
+    A resumed study cannot know what earlier sessions spent, so ``used.hours``
+    accumulates and this only bounds one sitting.
     """
     start = time.time()
 
@@ -384,7 +314,7 @@ def main(argv=None) -> int:
         return 0
 
     dataset = DATASET_ALIASES[args.dataset]
-    native = NATIVE_DATASET[dataset]
+    native = {"germany": "germany", "zonnedael9": "zonnedael", "belgium_pv1": "belgium"}[dataset]
     freq = freq_for(args.sampling, native)
     horizon = horizon_for(args.sampling)
     per_day = steps_per_day(args.sampling, native)
@@ -392,11 +322,8 @@ def main(argv=None) -> int:
     frame = load_frame(dataset, args.level)
     stride = step_minutes(args.sampling)
     if stride > 1:
-        # Subsampling happens once, here, for every family: the validation
-        # windows, the horizon and the past-only shift are all in the subsampled
-        # grid, and the neural branch used to skip this step entirely, so at
-        # 50 % it trained on 15-minute rows while the label and the horizon
-        # implied 30.
+        # Subsampled once here for every family: windows, horizon and the past-only
+        # shift are all in this grid (the neural branch used to skip it).
         frame = frame.iloc[::stride].reset_index(drop=True)
     windows = validation_windows(len(frame), horizon, per_day, 14)
     log.info("%s/%s: %d points, %s, horizon %d, %d validation window(s) of %d steps",
@@ -409,12 +336,11 @@ def main(argv=None) -> int:
         roles = roles_for(X) if len(X.columns) else {
             "known_future": [], "past_only": [], "categorical": []}
         if roles["past_only"]:
-            # After subsampling, so ``horizon`` is a horizon of the grid the
-            # model is actually trained on: shifting before it, at 33 %, moved
-            # 64 full-resolution rows, i.e. 21 subsampled steps out of 64.
+            # After subsampling, so ``horizon`` counts steps of the grid actually
+            # trained on.
             X = shift_past_only(X, roles, horizon)
-        # Same feature builder the reported cell uses, otherwise the parameters are
-        # searched for a different input mapping.
+        # Same feature builder as the reported cell, so the searched parameters
+        # match its input mapping.
         X = attach_target_features(X, y, horizon, per_day)
         log.info("%s: %d feature(s), %d past-only lagged by %d steps, "
                  "%d target-history column(s)",
@@ -441,7 +367,7 @@ def main(argv=None) -> int:
             study.optimize(objective, n_trials=remaining,
                            callbacks=[time_limit_callback(args.hours)],
                            gc_after_trial=True, catch=(RuntimeError,))
-        except Exception as error:  # keep the trials the study holds instead of losing the report
+        except Exception as error:  # keep the completed trials rather than losing the report
             failure = error
             log.exception("search aborted; writing the result of the trials already completed")
         session_hours = (time.time() - started) / 3600.0

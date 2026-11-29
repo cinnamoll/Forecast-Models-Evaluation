@@ -1,21 +1,7 @@
 """Which tuning run supplies the parameters of a reported cell.
 
-The search is cheap enough to run on three series only, and every other cell of
-the table borrows those parameters.  Keeping the mapping in one place means the
-tuner (which writes ``transfer_to`` into its JSON) and the runner (which has to
-find the file again) cannot disagree, and a dataset that is not mapped raises
-instead of silently training on defaults.
-
-Tuning sets, one series each:
-
-* ``germany``     -- WPuQ ``SFH19`` load, 15 minutes, Jan-Mar 2024;
-* ``zonnedael9``  -- Zonnedael ``Klant 9``, 15 minutes, Jan-Jun 2013;
-* ``belgium_pv1`` -- Belgium PV house 1, 15 minutes, Jan-Mar 2024.
-
-The three were chosen for being single series on a 15-minute grid: a search
-over four Belgium houses at once would spend the budget on the house the
-parameter set fits best, and a half-hourly series would put the tune-time
-frequency label out of step with every other cell.
+Tuning sets are single 15-minute series (germany, zonnedael9, belgium_pv1) whose
+parameters transfer to the cells mapped below; an unmapped dataset raises.
 """
 
 from __future__ import annotations
@@ -24,17 +10,15 @@ from pathlib import Path
 
 from utils.protocol import sampling_tag
 
-#: Bumped whenever the search space changes.  The tuner names its study and its
-#: JSON with it and the runner looks the JSON up with it, so an old run stays
-#: readable next to a new one instead of being silently reused.
+#: Part of the study and JSON file names; bump when the search space changes so an
+#: old run stays readable instead of being silently reused.
 SPACE_VERSION = 2
 
 #: Series the search is allowed to run on, in the spelling the JSON files use.
 TUNE_SETS = ("germany", "zonnedael9", "belgium_pv1")
 
-#: Reported cell -> the tuning set its parameters come from.  The three tuning
-#: cells appear on purpose: they are reported too, so their row is selected on
-#: itself and the appendix has to say so.
+#: Reported cell -> the tuning set its parameters come from; the tuning cells
+#: select themselves, so the appendix has to say their row is self-tuned.
 TRANSFER = {
     "germany": "germany",
     "zonnedael9": "zonnedael9",
@@ -51,9 +35,8 @@ TRANSFER = {
     "belgium_bess4": "belgium_pv1",
 }
 
-#: Dataset spelling of ``scripts/run_benchmark.py`` (one entry per directory of
-#: ``results_<dataset>``) -> tuning set.  A dataset is one run covering every
-#: series it holds, so all of Belgium's eight series point at the same search.
+#: Dataset spelling of ``scripts/run_benchmark.py`` -> tuning set.  A dataset is one
+#: run over all its series, so Belgium's eight series share PV house 1's search.
 RUN_SOURCE = {
     "germany": "germany",
     "london": "zonnedael9",
@@ -85,15 +68,9 @@ def tuned_resolution(root, model: str, dataset: str, level: str, sampling_rate: 
                      space_version: int = SPACE_VERSION):
     """Path of the tuned JSON for a cell, plus the sampling rate it was tuned at.
 
-    A search run at one sampling rate is reused at the others.  The tuned values
-    are architecture and optimiser choices, which do not depend on the sampling
-    grid, and the published flow copied one JSON onto every tag for exactly this
-    reason.  So: prefer the file of the exact rate, otherwise fall back to 100 %,
-    which is the rate every search is run at.  ``(path, None)`` means "no tuned
-    parameters for this cell" and the caller trains on the paper's defaults.
-
-    The second element lets a caller (``scripts/run_benchmark.py``) say out loud
-    that a 50 % cell is running on parameters searched at 100 %.
+    The tuned values are architecture choices, independent of the sampling grid, so
+    a 100 % search is reused at every other rate: prefer the exact rate, else the
+    100 % file.  ``(path, None)`` means the cell trains on the paper's defaults.
     """
     source = tune_source(dataset)
     exact = _tuned_file(root, model, source, level, sampling_rate, space_version)
