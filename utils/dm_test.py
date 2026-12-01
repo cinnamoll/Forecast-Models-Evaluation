@@ -234,14 +234,14 @@ def plot_dm_heatmaps(
     ax_rmse.imshow(dm_matrix_rmse.T, cmap=cmap, vmin=0.0, vmax=0.1, aspect="auto")
     ticks = np.arange(len(model_names))
     display_names = [(legend_names or {}).get(name, name) for name in model_names]
-    ax_mae.set_title("DM test (MAE loss)", fontsize=font_size)
+    ax_mae.set_title("Kiểm thử DM (mất mát MAE)", fontsize=font_size)
     ax_mae.set_xticks(ticks)
     ax_mae.set_yticks(ticks)
     ax_mae.set_xticklabels(display_names, rotation=90, ha="right", fontsize=font_size)
     _shift_xticklabels_right(ax_mae, fig)
     ax_mae.set_yticklabels(display_names, fontsize=font_size)
     ax_mae.text(-0.04, 1.035, "(a)", transform=ax_mae.transAxes, ha="left", va="top", fontsize=font_size)
-    ax_rmse.set_title("DM test (RMSE loss)", fontsize=font_size)
+    ax_rmse.set_title("Kiểm thử DM (mất mát RMSE)", fontsize=font_size)
     ax_rmse.set_xticks(ticks)
     ax_rmse.set_yticks(ticks)
     ax_rmse.set_xticklabels(display_names, rotation=90, ha="right", fontsize=font_size)
@@ -363,6 +363,11 @@ if __name__ == "__main__":
         "MQRNN": "MQ-RNN",
         "VanillaTransformer": "Vanilla Trans.",
         "TimerXL": "Timer-XL",
+        "Chronos2": "Chronos-2",
+        "TimesFM3": "TimesFM-3",
+        "Timestral": "Timestral",
+        "LightGBM": "LightGBM (gốc)",
+        "LightGBM_COV": "LightGBM (COV)",
     }
     parser = argparse.ArgumentParser(description="Compute and plot DM test heatmaps for model comparisons.")
     parser.add_argument("--datasets", nargs="+", choices=["belgium", "germany", "london", "zonnedael"], default=["london"], help="Datasets to compare.")
