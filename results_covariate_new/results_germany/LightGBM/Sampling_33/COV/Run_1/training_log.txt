@@ -1,0 +1,12 @@
+2026-12-02 23:27:22,059 - INFO - Logger initialized at /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate_new/results_germany/LightGBM/Sampling_33/COV/Run_1/training_log.txt
+2026-12-02 23:27:22,059 - INFO - Run 1: Start training LightGBM models (covariate level COV)...
+2026-12-02 23:27:22,115 - INFO - Run 1 - germany_load - LightGBM
+2026-12-02 23:27:22,115 - INFO - Using random seed: 932512805
+2026-12-02 23:27:22,117 - INFO - lagged 5 past-only covariate(s) by 64 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-12-02 23:27:22,120 - INFO - target-history features: 15 column(s) (lags >= 64 steps): y_lag_64, y_lag_128, y_lag_224, y_mean_32, y_std_32, y_mean_224, y_std_224, y_delta_224
+2026-12-02 23:27:22,120 - INFO - Training LightGBM model for germany_load on 2848 samples (33.3333% of original data)...
+2026-12-02 23:27:22,120 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=100, learning_rate=0.1)
+2026-12-02 23:27:22,429 - INFO - germany_load (LightGBM) - MAE: 0.0680, RMSE: 0.1703
+2026-12-02 23:27:22,652 - INFO - Saved model metrics to /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate_new/results_germany/LightGBM/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-12-02 23:27:22,767 - INFO - Run 1: End training LightGBM models.
+2026-12-02 23:27:22,767 - INFO - Training completed in 0.71 seconds.

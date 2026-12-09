@@ -1,12 +1,15 @@
-2026-11-28 17:17:55,997 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_zonnedael/Timestral/Sampling_33/COV/Run_1/training_log.txt
-2026-11-28 17:17:55,997 - INFO - ...Start Timestral forecasting...
-2026-11-28 17:17:55,997 - INFO - Forecasting Zonnedael customers
-2026-11-28 17:17:56,117 - INFO - zonnedael_customer_8: context=5728 steps, horizon=64, covariates: 2 known-future, 5 past-only
-2026-11-28 17:17:58,693 - INFO - zonnedael_customer_8 - MAE: 0.0580, RMSE: 0.1164
-2026-11-28 17:17:59,096 - INFO - zonnedael_customer_9: context=5728 steps, horizon=64, covariates: 2 known-future, 5 past-only
-2026-11-28 17:17:59,599 - INFO - zonnedael_customer_9 - MAE: 0.0363, RMSE: 0.0820
-2026-11-28 17:17:59,920 - INFO - zonnedael_customer_43: context=5728 steps, horizon=64, covariates: 2 known-future, 5 past-only
-2026-11-28 17:18:00,424 - INFO - zonnedael_customer_43 - MAE: 0.0378, RMSE: 0.0642
-2026-11-28 17:18:00,629 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_zonnedael/Timestral/Sampling_33/COV/Run_1/model_metrics_summary.csv
-2026-11-28 17:18:00,880 - INFO - ...End Timestral forecasting...
-2026-11-28 17:18:00,880 - INFO - Forecasting completed in 4.88 seconds.
+2026-12-09 20:43:58,099 - INFO - Logger initialized at results_covariate/results_zonnedael/Timestral/Sampling_33/COV/Run_1/training_log.txt
+2026-12-09 20:43:58,099 - INFO - ...Start Timestral forecasting...
+2026-12-09 20:43:58,099 - INFO - Forecasting Zonnedael customers
+2026-12-09 20:43:58,179 - INFO - zonnedael_customer_8: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:43:58,186 - INFO - zonnedael_customer_8: context=5728 steps, horizon=64, covariates: 4 known-future, 5 past-only
+2026-12-09 20:43:59,704 - INFO - zonnedael_customer_8 - MAE: 0.0587, RMSE: 0.1182
+2026-12-09 20:44:00,096 - INFO - zonnedael_customer_9: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:44:00,103 - INFO - zonnedael_customer_9: context=5728 steps, horizon=64, covariates: 4 known-future, 5 past-only
+2026-12-09 20:44:00,834 - INFO - zonnedael_customer_9 - MAE: 0.0366, RMSE: 0.0822
+2026-12-09 20:44:01,016 - INFO - zonnedael_customer_43: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:44:01,022 - INFO - zonnedael_customer_43: context=5728 steps, horizon=64, covariates: 4 known-future, 5 past-only
+2026-12-09 20:44:01,754 - INFO - zonnedael_customer_43 - MAE: 0.0377, RMSE: 0.0645
+2026-12-09 20:44:01,866 - INFO - Saved model metrics to results_covariate/results_zonnedael/Timestral/Sampling_33/COV/Run_1/model_metrics_summary.csv
+2026-12-09 20:44:02,018 - INFO - ...End Timestral forecasting...
+2026-12-09 20:44:02,018 - INFO - Forecasting completed in 3.92 seconds.

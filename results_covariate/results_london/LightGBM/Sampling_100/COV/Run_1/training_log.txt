@@ -1,13 +1,13 @@
-2026-11-29 10:19:40,599 - INFO - Logger initialized at /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_london/LightGBM/Sampling_100/COV/Run_1/training_log.txt
-2026-11-29 10:19:40,599 - INFO - Run 1: Start training LightGBM models (covariate level COV)...
-2026-11-29 10:19:40,653 - INFO - Run 1 - london_load - LightGBM
-2026-11-29 10:19:40,653 - INFO - Using random seed: 626051343
-2026-11-29 10:19:40,655 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
-2026-11-29 10:19:40,659 - INFO - target-history features: 15 column(s) (lags >= 192 steps): y_lag_192, y_lag_336, y_lag_384, y_mean_48, y_std_48, y_mean_336, y_std_336, y_delta_336
-2026-11-29 10:19:40,659 - INFO - Training LightGBM model for london_load on 17315 samples (100.0% of original data)...
-2026-11-29 10:19:40,659 - INFO - LightGBM tuned parameters: {'objective': 'regression_l1', 'num_leaves': 71, 'learning_rate': 0.02128010325222885, 'n_estimators': 800, 'min_data_in_leaf': 18, 'feature_fraction': 0.6587534739911152, 'bagging_fraction': 0.8025782103089828, 'metric': 'mae', 'bagging_freq': 1}
-2026-11-29 10:19:40,659 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=800, learning_rate=0.02128010325222885)
-2026-11-29 10:19:42,787 - INFO - london_load (LightGBM) - MAE: 0.0263, RMSE: 0.0389
-2026-11-29 10:19:43,021 - INFO - Saved model metrics to /home/cinnamoll/Code/Forecast-Models-Evaluation/results_covariate/results_london/LightGBM/Sampling_100/COV/Run_1/model_metrics_summary.csv
-2026-11-29 10:19:43,131 - INFO - Run 1: End training LightGBM models.
-2026-11-29 10:19:43,132 - INFO - Training completed in 2.53 seconds.
+2026-12-09 21:18:54,585 - INFO - Logger initialized at results_covariate/results_london/LightGBM/Sampling_100/COV/Run_1/training_log.txt
+2026-12-09 21:18:54,585 - INFO - Run 1: Start training LightGBM models (covariate level COV)...
+2026-12-09 21:18:54,649 - INFO - Run 1 - london_load - LightGBM
+2026-12-09 21:18:54,649 - INFO - Using random seed: 1529605338
+2026-12-09 21:18:54,652 - INFO - lagged 5 past-only covariate(s) by 192 steps: temperature, humidity, cloud_cover, ghi, wind_speed
+2026-12-09 21:18:54,656 - INFO - target-history features: 15 column(s) (lags >= 192 steps): y_lag_192, y_lag_336, y_lag_384, y_mean_48, y_std_48, y_mean_336, y_std_336, y_delta_336
+2026-12-09 21:18:54,656 - INFO - Training LightGBM model for london_load on 17315 samples (100.0% of original data)...
+2026-12-09 21:18:54,656 - INFO - LightGBM tuned parameters: {'objective': 'regression_l1', 'num_leaves': 71, 'learning_rate': 0.02128010325222885, 'n_estimators': 800, 'min_data_in_leaf': 18, 'feature_fraction': 0.6587534739911152, 'bagging_fraction': 0.8025782103089828, 'metric': 'mae', 'bagging_freq': 1}
+2026-12-09 21:18:54,656 - INFO - LightGBM objective=regression_l1 metric=mae (n_estimators=800, learning_rate=0.02128010325222885)
+2026-12-09 21:19:07,160 - INFO - london_load (LightGBM) - MAE: 0.0267, RMSE: 0.0390
+2026-12-09 21:19:07,456 - INFO - Saved model metrics to results_covariate/results_london/LightGBM/Sampling_100/COV/Run_1/model_metrics_summary.csv
+2026-12-09 21:19:07,601 - INFO - Run 1: End training LightGBM models.
+2026-12-09 21:19:07,601 - INFO - Training completed in 13.02 seconds.

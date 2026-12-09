@@ -1,23 +1,31 @@
-2026-11-28 17:10:12,426 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_belgium/Timestral/Sampling_100/COV/Run_1/training_log.txt
-2026-11-28 17:10:12,426 - INFO - ...Start Timestral forecasting...
-2026-11-28 17:10:12,426 - INFO - Forecasting PV
-2026-11-28 17:10:12,476 - INFO - PV_house_1: context=8544 steps, horizon=192, covariates: 3 known-future, 5 past-only
-2026-11-28 17:10:15,355 - INFO - PV_house_1 - MAE: 0.0703, RMSE: 0.1236
-2026-11-28 17:10:15,678 - INFO - PV_house_2: context=8544 steps, horizon=192, covariates: 3 known-future, 5 past-only
-2026-11-28 17:10:16,522 - INFO - PV_house_2 - MAE: 0.0759, RMSE: 0.1365
-2026-11-28 17:10:16,745 - INFO - PV_house_3: context=8544 steps, horizon=192, covariates: 3 known-future, 5 past-only
-2026-11-28 17:10:17,592 - INFO - PV_house_3 - MAE: 0.0764, RMSE: 0.1367
-2026-11-28 17:10:17,812 - INFO - PV_house_4: context=8544 steps, horizon=192, covariates: 3 known-future, 5 past-only
-2026-11-28 17:10:18,661 - INFO - PV_house_4 - MAE: 0.0748, RMSE: 0.1341
-2026-11-28 17:10:18,857 - INFO - Forecasting BESS
-2026-11-28 17:10:18,898 - INFO - BESS_house_1: context=8544 steps, horizon=192, covariates: 3 known-future, 6 past-only
-2026-11-28 17:10:19,845 - INFO - BESS_house_1 - MAE: 0.0673, RMSE: 0.1134
-2026-11-28 17:10:20,068 - INFO - BESS_house_2: context=8544 steps, horizon=192, covariates: 3 known-future, 6 past-only
-2026-11-28 17:10:21,017 - INFO - BESS_house_2 - MAE: 0.1003, RMSE: 0.1405
-2026-11-28 17:10:21,238 - INFO - BESS_house_3: context=8544 steps, horizon=192, covariates: 3 known-future, 6 past-only
-2026-11-28 17:10:22,184 - INFO - BESS_house_3 - MAE: 0.0984, RMSE: 0.1530
-2026-11-28 17:10:22,408 - INFO - BESS_house_4: context=8544 steps, horizon=192, covariates: 3 known-future, 6 past-only
-2026-11-28 17:10:23,354 - INFO - BESS_house_4 - MAE: 0.0634, RMSE: 0.1120
-2026-11-28 17:10:23,539 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_belgium/Timestral/Sampling_100/COV/Run_1/model_metrics_summary.csv
-2026-11-28 17:10:23,908 - INFO - ...End Timestral forecasting...
-2026-11-28 17:10:23,908 - INFO - Forecasting completed in 11.48 seconds.
+2026-12-09 20:39:20,781 - INFO - Logger initialized at results_covariate/results_belgium/Timestral/Sampling_100/COV/Run_1/training_log.txt
+2026-12-09 20:39:20,781 - INFO - ...Start Timestral forecasting...
+2026-12-09 20:39:20,781 - INFO - Forecasting PV
+2026-12-09 20:39:20,842 - INFO - PV_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:20,851 - INFO - PV_house_1: context=8544 steps, horizon=192, covariates: 5 known-future, 5 past-only
+2026-12-09 20:39:23,750 - INFO - PV_house_1 - MAE: 0.0720, RMSE: 0.1273
+2026-12-09 20:39:24,425 - INFO - PV_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:24,436 - INFO - PV_house_2: context=8544 steps, horizon=192, covariates: 5 known-future, 5 past-only
+2026-12-09 20:39:25,702 - INFO - PV_house_2 - MAE: 0.0768, RMSE: 0.1383
+2026-12-09 20:39:25,862 - INFO - PV_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:25,871 - INFO - PV_house_3: context=8544 steps, horizon=192, covariates: 5 known-future, 5 past-only
+2026-12-09 20:39:27,128 - INFO - PV_house_3 - MAE: 0.0765, RMSE: 0.1369
+2026-12-09 20:39:27,280 - INFO - PV_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:27,288 - INFO - PV_house_4: context=8544 steps, horizon=192, covariates: 5 known-future, 5 past-only
+2026-12-09 20:39:28,545 - INFO - PV_house_4 - MAE: 0.0776, RMSE: 0.1396
+2026-12-09 20:39:28,675 - INFO - Forecasting BESS
+2026-12-09 20:39:28,735 - INFO - BESS_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:28,751 - INFO - BESS_house_1: context=8544 steps, horizon=192, covariates: 5 known-future, 6 past-only
+2026-12-09 20:39:30,125 - INFO - BESS_house_1 - MAE: 0.0674, RMSE: 0.1139
+2026-12-09 20:39:30,277 - INFO - BESS_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:30,289 - INFO - BESS_house_2: context=8544 steps, horizon=192, covariates: 5 known-future, 6 past-only
+2026-12-09 20:39:31,664 - INFO - BESS_house_2 - MAE: 0.1013, RMSE: 0.1421
+2026-12-09 20:39:31,859 - INFO - BESS_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:31,874 - INFO - BESS_house_3: context=8544 steps, horizon=192, covariates: 5 known-future, 6 past-only
+2026-12-09 20:39:33,251 - INFO - BESS_house_3 - MAE: 0.0903, RMSE: 0.1424
+2026-12-09 20:39:33,434 - INFO - BESS_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:39:33,445 - INFO - BESS_house_4: context=8544 steps, horizon=192, covariates: 5 known-future, 6 past-only
+2026-12-09 20:39:34,821 - INFO - BESS_house_4 - MAE: 0.0567, RMSE: 0.0940
+2026-12-09 20:39:34,931 - INFO - Saved model metrics to results_covariate/results_belgium/Timestral/Sampling_100/COV/Run_1/model_metrics_summary.csv
+2026-12-09 20:39:35,149 - INFO - ...End Timestral forecasting...
+2026-12-09 20:39:35,149 - INFO - Forecasting completed in 14.37 seconds.

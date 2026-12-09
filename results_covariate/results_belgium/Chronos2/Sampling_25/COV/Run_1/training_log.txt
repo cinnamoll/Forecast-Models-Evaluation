@@ -1,23 +1,31 @@
-2026-11-28 17:08:19,545 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_belgium/Chronos2/Sampling_25/COV/Run_1/training_log.txt
-2026-11-28 17:08:19,545 - INFO - ...Start Chronos-2 forecasting...
-2026-11-28 17:08:19,545 - INFO - Forecasting PV
-2026-11-28 17:08:19,617 - INFO - PV_house_1: context=2136 steps, horizon=48, covariates: 3 known-future, 5 past-only
-2026-11-28 17:08:22,895 - INFO - PV_house_1 - MAE: 0.1123, RMSE: 0.1992
-2026-11-28 17:08:23,408 - INFO - PV_house_2: context=2136 steps, horizon=48, covariates: 3 known-future, 5 past-only
-2026-11-28 17:08:23,526 - INFO - PV_house_2 - MAE: 0.1106, RMSE: 0.1961
-2026-11-28 17:08:23,750 - INFO - PV_house_3: context=2136 steps, horizon=48, covariates: 3 known-future, 5 past-only
-2026-11-28 17:08:23,868 - INFO - PV_house_3 - MAE: 0.1125, RMSE: 0.2017
-2026-11-28 17:08:24,107 - INFO - PV_house_4: context=2136 steps, horizon=48, covariates: 3 known-future, 5 past-only
-2026-11-28 17:08:24,221 - INFO - PV_house_4 - MAE: 0.1141, RMSE: 0.2025
-2026-11-28 17:08:24,411 - INFO - Forecasting BESS
-2026-11-28 17:08:24,455 - INFO - BESS_house_1: context=2136 steps, horizon=48, covariates: 3 known-future, 6 past-only
-2026-11-28 17:08:24,585 - INFO - BESS_house_1 - MAE: 0.0775, RMSE: 0.1241
-2026-11-28 17:08:24,827 - INFO - BESS_house_2: context=2136 steps, horizon=48, covariates: 3 known-future, 6 past-only
-2026-11-28 17:08:24,955 - INFO - BESS_house_2 - MAE: 0.1231, RMSE: 0.1704
-2026-11-28 17:08:25,172 - INFO - BESS_house_3: context=2136 steps, horizon=48, covariates: 3 known-future, 6 past-only
-2026-11-28 17:08:25,301 - INFO - BESS_house_3 - MAE: 0.0852, RMSE: 0.1206
-2026-11-28 17:08:25,514 - INFO - BESS_house_4: context=2136 steps, horizon=48, covariates: 3 known-future, 6 past-only
-2026-11-28 17:08:25,641 - INFO - BESS_house_4 - MAE: 0.0676, RMSE: 0.1063
-2026-11-28 17:08:25,818 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_belgium/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
-2026-11-28 17:08:26,216 - INFO - ...End Chronos-2 forecasting...
-2026-11-28 17:08:26,216 - INFO - Forecasting completed in 6.67 seconds.
+2026-12-09 20:40:56,556 - INFO - Logger initialized at results_covariate/results_belgium/Chronos2/Sampling_25/COV/Run_1/training_log.txt
+2026-12-09 20:40:56,556 - INFO - ...Start Chronos-2 forecasting...
+2026-12-09 20:40:56,557 - INFO - Forecasting PV
+2026-12-09 20:40:56,593 - INFO - PV_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:56,601 - INFO - PV_house_1: context=2136 steps, horizon=48, covariates: 5 known-future, 5 past-only
+2026-12-09 20:40:57,562 - INFO - PV_house_1 - MAE: 0.1117, RMSE: 0.1987
+2026-12-09 20:40:57,937 - INFO - PV_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:57,947 - INFO - PV_house_2: context=2136 steps, horizon=48, covariates: 5 known-future, 5 past-only
+2026-12-09 20:40:58,016 - INFO - PV_house_2 - MAE: 0.1110, RMSE: 0.1970
+2026-12-09 20:40:58,143 - INFO - PV_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:58,150 - INFO - PV_house_3: context=2136 steps, horizon=48, covariates: 5 known-future, 5 past-only
+2026-12-09 20:40:58,218 - INFO - PV_house_3 - MAE: 0.1126, RMSE: 0.2021
+2026-12-09 20:40:58,344 - INFO - PV_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:58,351 - INFO - PV_house_4: context=2136 steps, horizon=48, covariates: 5 known-future, 5 past-only
+2026-12-09 20:40:58,420 - INFO - PV_house_4 - MAE: 0.1144, RMSE: 0.2034
+2026-12-09 20:40:58,530 - INFO - Forecasting BESS
+2026-12-09 20:40:58,560 - INFO - BESS_house_1: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:58,568 - INFO - BESS_house_1: context=2136 steps, horizon=48, covariates: 5 known-future, 6 past-only
+2026-12-09 20:40:58,642 - INFO - BESS_house_1 - MAE: 0.0777, RMSE: 0.1251
+2026-12-09 20:40:58,772 - INFO - BESS_house_2: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:58,780 - INFO - BESS_house_2: context=2136 steps, horizon=48, covariates: 5 known-future, 6 past-only
+2026-12-09 20:40:58,853 - INFO - BESS_house_2 - MAE: 0.1237, RMSE: 0.1710
+2026-12-09 20:40:58,974 - INFO - BESS_house_3: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:58,981 - INFO - BESS_house_3: context=2136 steps, horizon=48, covariates: 5 known-future, 6 past-only
+2026-12-09 20:40:59,054 - INFO - BESS_house_3 - MAE: 0.0873, RMSE: 0.1231
+2026-12-09 20:40:59,181 - INFO - BESS_house_4: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:40:59,188 - INFO - BESS_house_4: context=2136 steps, horizon=48, covariates: 5 known-future, 6 past-only
+2026-12-09 20:40:59,263 - INFO - BESS_house_4 - MAE: 0.0673, RMSE: 0.1057
+2026-12-09 20:41:00,096 - INFO - Saved model metrics to results_covariate/results_belgium/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
+2026-12-09 20:41:00,347 - INFO - ...End Chronos-2 forecasting...
+2026-12-09 20:41:00,347 - INFO - Forecasting completed in 3.79 seconds.

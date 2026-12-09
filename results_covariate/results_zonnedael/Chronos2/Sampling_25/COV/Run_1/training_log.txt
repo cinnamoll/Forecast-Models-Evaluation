@@ -1,12 +1,15 @@
-2026-11-28 17:16:48,328 - INFO - Logger initialized at /kaggle/working/results_cov_new/results_zonnedael/Chronos2/Sampling_25/COV/Run_1/training_log.txt
-2026-11-28 17:16:48,328 - INFO - ...Start Chronos-2 forecasting...
-2026-11-28 17:16:48,328 - INFO - Forecasting Zonnedael customers
-2026-11-28 17:16:48,444 - INFO - zonnedael_customer_8: context=4296 steps, horizon=48, covariates: 2 known-future, 5 past-only
-2026-11-28 17:16:50,588 - INFO - zonnedael_customer_8 - MAE: 0.0423, RMSE: 0.0941
-2026-11-28 17:16:51,008 - INFO - zonnedael_customer_9: context=4296 steps, horizon=48, covariates: 2 known-future, 5 past-only
-2026-11-28 17:16:51,240 - INFO - zonnedael_customer_9 - MAE: 0.0428, RMSE: 0.0809
-2026-11-28 17:16:51,552 - INFO - zonnedael_customer_43: context=4296 steps, horizon=48, covariates: 2 known-future, 5 past-only
-2026-11-28 17:16:51,783 - INFO - zonnedael_customer_43 - MAE: 0.0406, RMSE: 0.0636
-2026-11-28 17:16:51,991 - INFO - Saved model metrics to /kaggle/working/results_cov_new/results_zonnedael/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
-2026-11-28 17:16:52,259 - INFO - ...End Chronos-2 forecasting...
-2026-11-28 17:16:52,259 - INFO - Forecasting completed in 3.93 seconds.
+2026-12-09 20:44:26,400 - INFO - Logger initialized at results_covariate/results_zonnedael/Chronos2/Sampling_25/COV/Run_1/training_log.txt
+2026-12-09 20:44:26,401 - INFO - ...Start Chronos-2 forecasting...
+2026-12-09 20:44:26,401 - INFO - Forecasting Zonnedael customers
+2026-12-09 20:44:26,484 - INFO - zonnedael_customer_8: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:44:26,490 - INFO - zonnedael_customer_8: context=4296 steps, horizon=48, covariates: 4 known-future, 5 past-only
+2026-12-09 20:44:27,479 - INFO - zonnedael_customer_8 - MAE: 0.0424, RMSE: 0.0944
+2026-12-09 20:44:27,859 - INFO - zonnedael_customer_9: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:44:27,865 - INFO - zonnedael_customer_9: context=4296 steps, horizon=48, covariates: 4 known-future, 5 past-only
+2026-12-09 20:44:27,971 - INFO - zonnedael_customer_9 - MAE: 0.0431, RMSE: 0.0825
+2026-12-09 20:44:28,147 - INFO - zonnedael_customer_43: cyclic calendar for dayofweek_cos, dayofweek_sin, hour_cos, hour_sin
+2026-12-09 20:44:28,153 - INFO - zonnedael_customer_43: context=4296 steps, horizon=48, covariates: 4 known-future, 5 past-only
+2026-12-09 20:44:28,256 - INFO - zonnedael_customer_43 - MAE: 0.0407, RMSE: 0.0638
+2026-12-09 20:44:28,387 - INFO - Saved model metrics to results_covariate/results_zonnedael/Chronos2/Sampling_25/COV/Run_1/model_metrics_summary.csv
+2026-12-09 20:44:28,516 - INFO - ...End Chronos-2 forecasting...
+2026-12-09 20:44:28,516 - INFO - Forecasting completed in 2.12 seconds.
