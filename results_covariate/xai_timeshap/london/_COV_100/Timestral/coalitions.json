@@ -1,0 +1,31 @@
+{
+  "model": "Timestral",
+  "level": "COV",
+  "sampling": 100.0,
+  "players": [
+    "time_of_day",
+    "day_of_week",
+    "temperature",
+    "radiation",
+    "air"
+  ],
+  "n_players": 5,
+  "coalitions": 32,
+  "estimator": "exact (full enumeration)",
+  "mode": "background",
+  "horizon": 192,
+  "context": 17315,
+  "background_rotation": 24,
+  "additivity_residual": 0.0,
+  "seconds": 85.288,
+  "temporal_players": false,
+  "per_variable": false,
+  "noop_dropped": [],
+  "cyclic": true,
+  "cycles": {
+    "hour_sin": 48,
+    "hour_cos": 48,
+    "dayofweek_sin": 336,
+    "dayofweek_cos": 336
+  }
+}

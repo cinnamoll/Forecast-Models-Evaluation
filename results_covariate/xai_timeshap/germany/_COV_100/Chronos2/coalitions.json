@@ -1,0 +1,31 @@
+{
+  "model": "Chronos2",
+  "level": "COV",
+  "sampling": 100.0,
+  "players": [
+    "time_of_day",
+    "day_of_week",
+    "temperature",
+    "radiation",
+    "air"
+  ],
+  "n_players": 5,
+  "coalitions": 32,
+  "estimator": "exact (full enumeration)",
+  "mode": "background",
+  "horizon": 192,
+  "context": 8544,
+  "background_rotation": 48,
+  "additivity_residual": 0.0,
+  "seconds": 7.485,
+  "temporal_players": false,
+  "per_variable": false,
+  "noop_dropped": [],
+  "cyclic": true,
+  "cycles": {
+    "hour_sin": 96,
+    "hour_cos": 96,
+    "dayofweek_sin": 672,
+    "dayofweek_cos": 672
+  }
+}

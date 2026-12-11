@@ -1,0 +1,27 @@
+{
+  "model": "LightGBM",
+  "level": "COV",
+  "sampling": 100.0,
+  "players": [
+    "time_of_day",
+    "day_of_week",
+    "temperature",
+    "radiation",
+    "air",
+    "price"
+  ],
+  "n_players": 6,
+  "coalitions": 64,
+  "estimator": "exact (full enumeration)",
+  "mode": "background",
+  "horizon": 192,
+  "context": 8544,
+  "background_rotation": 48,
+  "additivity_residual": 1.7859077104965075e-16,
+  "seconds": 2.896,
+  "temporal_players": false,
+  "per_variable": false,
+  "noop_dropped": [],
+  "cyclic": false,
+  "cycles": {}
+}

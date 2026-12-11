@@ -1,0 +1,28 @@
+{
+  "model": "TimesFM3",
+  "level": "COV",
+  "sampling": 100.0,
+  "players": [
+    "time_of_day",
+    "day_of_week",
+    "temperature",
+    "radiation",
+    "air",
+    "price",
+    "state"
+  ],
+  "n_players": 7,
+  "coalitions": 128,
+  "estimator": "exact (full enumeration)",
+  "mode": "background",
+  "horizon": 192,
+  "context": 8544,
+  "background_rotation": 48,
+  "additivity_residual": 0.0,
+  "seconds": 272.253,
+  "temporal_players": false,
+  "per_variable": false,
+  "noop_dropped": [],
+  "cyclic": false,
+  "cycles": {}
+}
